@@ -1,0 +1,2619 @@
+<meta name='viewport' content='width=device-width, initial-scale=1'/><meta name='viewport' content='width=device-width, initial-scale=1'/><meta name='viewport' content='width=device-width, initial-scale=1'/><!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WHITE COAT WARRIORS</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* All CSS styles remain the same as in the original file */
+        :root {
+            --primary-blue: #1a56db;
+            --secondary-blue: #0ea5e9;
+            --dark-blue: #1e3a8a;
+            --light-blue: #dbeafe;
+            --accent-green: #10b981;
+            --accent-orange: #f59e0b;
+            --accent-red: #ef4444;
+            --accent-purple: #8b5cf6;
+            --accent-pink: #ec4899;
+            --accent-teal: #14b8a6;
+            --accent-yellow: #fbbf24;
+            --accent-amber: #f59e0b;
+            --vibrant-blue: #3b82f6;
+            --vibrant-green: #22c55e;
+            --vibrant-purple: #a855f7;
+            --vibrant-pink: #e879f9;
+            --gradient-blue: linear-gradient(135deg, var(--primary-blue), var(--secondary-blue));
+            --gradient-green: linear-gradient(135deg, var(--accent-green), #34d399);
+            --gradient-orange: linear-gradient(135deg, var(--accent-orange), #f97316);
+            --gradient-red: linear-gradient(135deg, var(--accent-red), #f87171);
+            --gradient-purple: linear-gradient(135deg, var(--accent-purple), #a78bfa);
+            --gradient-pink: linear-gradient(135deg, var(--accent-pink), #f472b6);
+            --gradient-teal: linear-gradient(135deg, var(--accent-teal), #2dd4bf);
+            --gradient-yellow: linear-gradient(135deg, var(--accent-yellow), #f59e0b);
+            --gradient-vibrant: linear-gradient(135deg, #4f46e5, #7c3aed, #ec4899);
+            --shadow: 0 1px 2px rgba(0, 0, 0, 0.06);
+            --shadow-lg: 0 2px 5px rgba(0, 0, 0, 0.08);
+            --shadow-xl: 0 5px 15px -3px rgba(0, 0, 0, 0.1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #f0f9ff, #e0f2fe);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 6px;
+            color: #1e3a8a;
+            font-size: 8.25px;
+            overflow-x: hidden;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 900px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .logo {
+            text-align: center;
+            margin-bottom: 9px;
+        }
+
+        .logo h1 {
+            font-size: 1.05rem;
+            font-weight: 800;
+            color: var(--dark-blue);
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.08);
+            margin-bottom: 1.5px;
+            background: var(--gradient-vibrant);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .logo p {
+            color: var(--primary-blue);
+            font-weight: 600;
+            font-size: 0.525rem;
+        }
+
+        .page {
+            background: white;
+            border-radius: 9px;
+            padding: 9px;
+            box-shadow: var(--shadow-xl);
+            width: 100%;
+            display: none;
+            position: relative;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            background: linear-gradient(to bottom right, rgba(255, 255, 255, 0.9), rgba(255, 255, 255, 0.7));
+            backdrop-filter: blur(10px);
+        }
+
+        .active {
+            display: block;
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .promo-banner {
+            background: var(--gradient-vibrant);
+            color: white;
+            padding: 11.25px;
+            border-radius: 7.5px;
+            margin-bottom: 11.25px;
+            text-align: center;
+            font-size: 0.45rem;
+            box-shadow: var(--shadow-lg);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .promo-banner::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(45deg, rgba(255,255,255,0.1) 0%, rgba(255,255,255,0) 100%);
+            z-index: 1;
+        }
+
+        .promo-banner h2 {
+            font-size: 0.675rem;
+            margin-bottom: 6px;
+            color: white;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.2);
+            position: relative;
+            z-index: 2;
+        }
+
+        .promo-banner p {
+            line-height: 1.4;
+            text-align: justify;
+            position: relative;
+            z-index: 2;
+        }
+
+        .form-group {
+            margin-bottom: 6px;
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 1.5px;
+            font-weight: 600;
+            color: var(--dark-blue);
+            font-size: 0.525rem;
+        }
+
+        .form-input, .form-select {
+            width: 100%;
+            padding: 4.5px 6.75px;
+            border: 1.5px solid var(--light-blue);
+            border-radius: 3.75px;
+            font-size: 0.525rem;
+            background: #f8fafc;
+            transition: all 0.2s;
+        }
+
+        .form-input:focus, .form-select:focus {
+            outline: none;
+            border-color: var(--primary-blue);
+            box-shadow: 0 0 0 2px rgba(26, 86, 219, 0.15);
+        }
+
+        .input-container {
+            position: relative;
+        }
+
+        .password-container .form-input {
+            padding-right: 22.5px;
+        }
+
+        .input-icon {
+            position: absolute;
+            right: 7.5px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--primary-blue);
+            font-size: 0.525rem;
+            cursor: pointer;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 4.5px 7.5px;
+            border: none;
+            border-radius: 6px;
+            font-weight: 700;
+            font-size: 0.525rem;
+            cursor: pointer;
+            transition: all 0.2s;
+            text-decoration: none;
+            gap: 3px;
+            width: 100%;
+            box-shadow: var(--shadow);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            transition: left 0.5s;
+        }
+
+        .btn:hover::before {
+            left: 100%;
+        }
+
+        .btn-primary {
+            background: var(--gradient-blue);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 2px 4px rgba(26, 86, 219, 0.2);
+        }
+
+        .btn-contact {
+            background: var(--gradient-green);
+            color: white;
+        }
+
+        .btn-contact:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 2px 4px rgba(16, 185, 129, 0.2);
+        }
+
+        .btn-whatsapp {
+            background: linear-gradient(135deg, #25d366, #128c7e);
+            color: white;
+        }
+
+        .btn-whatsapp:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 2px 4px rgba(37, 211, 102, 0.2);
+        }
+
+        .btn-purple {
+            background: var(--gradient-purple);
+            color: white;
+        }
+
+        .btn-purple:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 2px 4px rgba(139, 92, 246, 0.2);
+        }
+
+        .btn-red {
+            background: var(--gradient-red);
+            color: white;
+        }
+
+        .btn-red:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 2px 4px rgba(239, 68, 68, 0.2);
+        }
+
+        .btn-orange {
+            background: var(--gradient-orange);
+            color: white;
+        }
+
+        .btn-orange:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 2px 4px rgba(245, 158, 11, 0.2);
+        }
+
+        .error-box {
+            background: #fee2e2;
+            color: var(--accent-red);
+            padding: 3.75px 5.25px;
+            border-radius: 2.25px;
+            margin-top: 4.5px;
+            display: none;
+            font-weight: 600;
+            font-size: 0.525rem;
+            border-left: 2.25px solid var(--accent-red);
+        }
+
+        .success-box {
+            background: #d1fae5;
+            color: var(--accent-green);
+            padding: 3.75px 5.25px;
+            border-radius: 2.25px;
+            margin-top: 4.5px;
+            display: none;
+            font-weight: 600;
+            font-size: 0.525rem;
+            border-left: 2.25px solid var(--accent-green);
+        }
+
+        .notification-box {
+            background: #fef3c7;
+            color: #d97706;
+            padding: 7.5px;
+            border-radius: 4.5px;
+            margin-top: 7.5px;
+            font-weight: 600;
+            font-size: 0.525rem;
+            text-align: center;
+            border-left: 3px solid #f59e0b;
+        }
+
+        .quiz-notification {
+            position: fixed;
+            top: 15px;
+            right: 15px;
+            background: white;
+            padding: 11.25px;
+            border-radius: 7.5px;
+            box-shadow: var(--shadow-xl);
+            z-index: 1000;
+            display: none;
+            max-width: 225px;
+            border-left: 3.75px solid var(--accent-green);
+            animation: slideInRight 0.3s ease;
+            transform: translateX(100%);
+        }
+
+        .quiz-notification.show {
+            display: block;
+            transform: translateX(0);
+        }
+
+        .quiz-notification.warning {
+            border-left-color: var(--accent-orange);
+        }
+
+        .quiz-notification.error {
+            border-left-color: var(--accent-red);
+        }
+
+        .quiz-notification-content {
+            display: flex;
+            flex-direction: column;
+            gap: 7.5px;
+        }
+
+        .quiz-notification-title {
+            font-weight: 700;
+            font-size: 0.6rem;
+            color: var(--dark-blue);
+        }
+
+        .quiz-notification-message {
+            font-size: 0.525rem;
+            color: #4b5563;
+        }
+
+        .quiz-notification-actions {
+            display: flex;
+            gap: 6px;
+            justify-content: flex-end;
+        }
+
+        .quiz-notification-btn {
+            padding: 3px 6px;
+            border-radius: 3px;
+            font-size: 0.4875rem;
+            font-weight: 600;
+            cursor: pointer;
+            border: none;
+            transition: all 0.2s;
+        }
+
+        .quiz-notification-btn.primary {
+            background: var(--gradient-blue);
+            color: white;
+        }
+
+        .quiz-notification-btn.secondary {
+            background: #f3f4f6;
+            color: #4b5563;
+        }
+
+        @keyframes slideInRight {
+            from { transform: translateX(100%); }
+            to { transform: translateX(0); }
+        }
+
+        .main-page-buttons {
+            display: grid;
+            gap: 6px;
+            margin-top: 9px;
+        }
+
+        .quiz-access-section {
+            display: none;
+            flex-direction: column;
+            gap: 6px;
+            margin-top: 9px;
+        }
+
+        .quiz-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 6px;
+            padding-bottom: 4.5px;
+            border-bottom: 1.5px solid var(--light-blue);
+        }
+
+        .quiz-title-container {
+            display: flex;
+            flex-direction: column;
+            gap: 2.25px;
+            width: 80%;
+        }
+
+        .quiz-info {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 6px;
+            font-size: 0.525rem;
+            color: var(--dark-blue);
+            font-weight: 600;
+        }
+
+        .timer-container {
+            display: flex;
+            gap: 4.5px;
+            justify-content: flex-end;
+            width: 100%;
+        }
+
+        .timer, .question-timer {
+            background: var(--gradient-blue);
+            color: white;
+            padding: 2.25px 4.5px;
+            border-radius: 7.5px;
+            font-weight: 700;
+            font-size: 0.525rem;
+            box-shadow: var(--shadow);
+            white-space: nowrap;
+        }
+
+        .timer.total-timer {
+            background: var(--gradient-orange);
+        }
+
+        .progress-container {
+            width: 100%;
+            height: 4.5px;
+            background: #e5e7eb;
+            border-radius: 2.25px;
+            overflow: hidden;
+            margin-bottom: 6px;
+            box-shadow: var(--shadow);
+        }
+
+        .progress-bar {
+            height: 100%;
+            border-radius: 2.25px;
+            transition: width 0.4s ease;
+            background: var(--gradient-vibrant);
+        }
+
+        .question-nav {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(10.5px, 1fr));
+            gap: 2.25px;
+            margin-bottom: 6px;
+        }
+
+        .question-nav-item {
+            width: 10.5px;
+            height: 10.5px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 2.25px;
+            font-weight: 700;
+            font-size: 0.375rem;
+            cursor: pointer;
+            background: white;
+            border: 1.5px solid var(--light-blue);
+            transition: all 0.2s;
+        }
+
+        .question-nav-item.current {
+            background: var(--gradient-vibrant);
+            color: white;
+            border-color: var(--primary-blue);
+            transform: scale(1.1);
+        }
+
+        .question-nav-item.solved {
+            background: var(--gradient-green);
+            color: white;
+            border-color: var(--accent-green);
+        }
+
+        .question-nav-item.visited {
+            background: var(--gradient-orange);
+            color: white;
+            border-color: var(--accent-orange);
+        }
+
+        .question-container {
+            margin-bottom: 6px;
+        }
+
+        .question-text {
+            font-size: 0.5625rem;
+            font-weight: 700;
+            margin-bottom: 4.5px;
+            color: var(--dark-blue);
+        }
+
+        .options-container {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 3px;
+            margin-bottom: 6px;
+        }
+
+        .option {
+            padding: 3.75px 6px;
+            border: 1.5px solid var(--light-blue);
+            border-radius: 3.75px;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-weight: 500;
+            background: #f8fafc;
+            font-size: 0.525rem;
+            position: relative;
+        }
+
+        .option:hover {
+            border-color: var(--primary-blue);
+            background: #e0f2fe;
+            transform: translateY(-1px);
+        }
+
+        .option.selected {
+            border-color: var(--primary-blue);
+            background: #dbeafe;
+        }
+
+        .option.correct {
+            border-color: var(--accent-green);
+            background: #d1fae5;
+        }
+
+        .option.incorrect {
+            border-color: var(--accent-red);
+            background: #fee2e2;
+        }
+
+        .option input[type="radio"] {
+            position: absolute;
+            opacity: 0;
+            cursor: pointer;
+        }
+
+        .reasoning {
+            background: #f8fafc;
+            border-radius: 3.75px;
+            padding: 6px;
+            margin-top: 6px;
+            display: none;
+            border-left: 2.25px solid var(--primary-blue);
+            font-size: 0.525rem;
+        }
+
+        .reasoning-title {
+            font-weight: 700;
+            margin-bottom: 3px;
+            color: var(--dark-blue);
+            font-size: 0.5625rem;
+        }
+
+        .navigation-buttons {
+            display: flex;
+            flex-direction: column;
+            gap: 3px;
+            margin-top: 9px;
+        }
+
+        .nav-btn {
+            padding: 3.75px 5.25px;
+            border-radius: 3.75px;
+            font-weight: 600;
+            cursor: pointer;
+            border: none;
+            transition: all 0.2s;
+            font-size: 0.525rem;
+            display: flex;
+            align-items: center;
+            gap: 2.25px;
+            justify-content: center;
+            width: 100%;
+        }
+
+        .btn-back {
+            background: linear-gradient(135deg, #3b82f6, #60a5fa);
+            color: white;
+        }
+
+        .btn-next {
+            background: linear-gradient(135deg, #1d4ed8, #3b82f6);
+            color: white;
+        }
+
+        .btn-reasoning {
+            background: var(--gradient-purple);
+            color: white;
+        }
+
+        .btn-reasoning.disabled {
+            background: #dc3545;
+            color: white;
+            cursor: not-allowed;
+            opacity: 0.6;
+        }
+
+        .btn-reasoning.disabled:hover {
+            background: #dc3545;
+            transform: none;
+            box-shadow: none;
+        }
+
+        .btn-submit {
+            background: var(--gradient-green);
+            color: white;
+        }
+
+        .results-header-buttons {
+            display: flex;
+            flex-direction: column;
+            gap: 3.75px;
+            margin-bottom: 9px;
+        }
+
+        .results-header-buttons .btn {
+            padding: 3px 4.5px;
+            font-size: 0.4875rem;
+            width: 100%;
+        }
+
+        .result-card {
+            background: linear-gradient(135deg, #f8fafc, #e0f2fe);
+            border-radius: 6px;
+            padding: 9px;
+            text-align: center;
+            margin-bottom: 9px;
+            box-shadow: var(--shadow);
+            position: relative;
+            z-index: 1;
+            overflow: hidden;
+        }
+
+        .result-card::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: var(--gradient-vibrant);
+        }
+
+        .result-card h2 {
+            font-size: 0.675rem;
+            margin-bottom: 6px;
+            color: var(--dark-blue);
+        }
+
+        .result-card table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.525rem;
+            margin-top: 6px;
+            box-shadow: var(--shadow);
+        }
+
+        .result-card th, .result-card td {
+            padding: 3.75px;
+            border: 1px solid #dbeafe;
+            text-align: left;
+        }
+
+        .result-card th {
+            background-color: var(--light-blue);
+            font-weight: 600;
+        }
+
+        .result-card td {
+            background-color: #f8fafc;
+        }
+
+        .result-actions {
+            display: flex;
+            flex-direction: column;
+            gap: 4.5px;
+            margin-top: 9px;
+        }
+
+        .all-mcqs-list {
+            display: flex;
+            flex-direction: column;
+            gap: 11.25px;
+        }
+
+        .all-mcq-item {
+            padding: 7.5px;
+            border: 1px solid var(--light-blue);
+            border-radius: 6px;
+            background: #f8fafc;
+            position: relative;
+        }
+
+        .all-mcq-item .question-text {
+            color: var(--dark-blue);
+            font-size: 0.6rem;
+            font-weight: 700;
+        }
+
+        .all-mcq-options {
+            display: flex;
+            flex-direction: column;
+            gap: 3px;
+            margin-top: 4.5px;
+        }
+
+        .all-mcq-option {
+            font-size: 0.525rem;
+            padding: 3px 4.5px;
+            border-radius: 3px;
+            border: 1px solid #e5e7eb;
+        }
+
+        .all-mcq-option.correct {
+            background: #d1fae5;
+            color: var(--accent-green);
+            font-weight: 600;
+            border-color: #a7f3d0;
+        }
+
+        .all-mcq-reasoning {
+            margin-top: 6px;
+            font-size: 0.525rem;
+            color: #4b5563;
+            padding: 6px;
+            background: #f8fafc;
+            border-radius: 3px;
+            border-left: 2.25px solid var(--primary-blue);
+        }
+
+        .all-mcq-reasoning strong {
+            color: var(--dark-blue);
+        }
+
+        .quick-stats {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 9px;
+            gap: 6px;
+        }
+
+        .stat-card {
+            flex: 1;
+            background: white;
+            border-radius: 4.5px;
+            padding: 6px;
+            text-align: center;
+            box-shadow: var(--shadow);
+            border-top: 2px solid var(--primary-blue);
+        }
+
+        .stat-card.correct {
+            border-top-color: var(--accent-green);
+        }
+
+        .stat-card.incorrect {
+            border-top-color: var(--accent-red);
+        }
+
+        .stat-card.unanswered {
+            border-top-color: var(--accent-orange);
+        }
+
+        .stat-value {
+            font-size: 0.9rem;
+            font-weight: 800;
+            margin-bottom: 1.5px;
+        }
+
+        .stat-label {
+            font-size: 0.4875rem;
+            font-weight: 600;
+            color: #6b7280;
+        }
+
+        .performance-meter {
+            width: 100%;
+            height: 6px;
+            background: #e5e7eb;
+            border-radius: 3px;
+            overflow: hidden;
+            margin: 6px 0;
+        }
+
+        .performance-fill {
+            height: 100%;
+            border-radius: 3px;
+            transition: width 0.4s ease;
+            background: var(--gradient-vibrant);
+        }
+
+        @media (max-width: 768px) {
+            .quiz-header {
+                flex-direction: column;
+                gap: 4.5px;
+                align-items: flex-start;
+            }
+            
+            .navigation-buttons {
+                grid-template-columns: 1fr;
+            }
+            
+            .timer-container {
+                position: relative;
+                top: auto;
+                right: auto;
+                margin-top: 3.75px;
+                justify-content: flex-end;
+                width: 100%;
+            }
+            
+            .quiz-title-container {
+                width: 100%;
+            }
+            
+            .result-actions {
+                flex-direction: column;
+            }
+            
+            .promo-banner {
+                padding: 9px;
+            }
+            
+            .promo-banner h2 {
+                font-size: 0.6rem;
+            }
+            
+            .promo-banner p {
+                font-size: 0.4125rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="quiz-notification" id="quiz-notification">
+        <div class="quiz-notification-content">
+            <div class="quiz-notification-title" id="notification-title">Quiz Progress Found</div>
+            <div class="quiz-notification-message" id="notification-message">You have an unfinished quiz. Do you want to continue where you left off?</div>
+            <div class="quiz-notification-actions">
+                <button class="quiz-notification-btn secondary" id="notification-no">Start Fresh</button>
+                <button class="quiz-notification-btn primary" id="notification-yes">Continue</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="logo">
+            <h1>WHITE COAT WARRIORS</h1>
+            <p>Excellence in Educational Assessment</p>
+        </div>
+
+        <div id="signin-page" class="page active">
+            <div class="promo-banner">
+                <h2><i class="fas fa-graduation-cap"></i> Unlock Your Potential with WHITE COAT WARRIORS</h2>
+                <p>Boost your preparation with WHITE COAT WARRIORS's realistic online tests, crafted by experts to mirror the actual exam's pattern and challenge. Experience instant feedback, detailed analysis, and flexible online access – your pathway to confidence and success!</p>
+            </div>
+            
+            <h2><i class="fas fa-lock"></i> Access Test</h2>
+            <p>Sign in or use your access code</p>
+            
+            <div class="main-page-buttons">
+                <button class="btn btn-primary" onclick="showQuizAccessForm()">
+                    <i class="fas fa-key"></i>
+                    <span>Sign In with Quiz Access Code</span>
+                </button>
+                <button class="btn btn-primary" onclick="showRegistrationPage()">
+                    <i class="fas fa-user-plus"></i>
+                    <span>Sign Up to Get Quiz Access</span>
+                </button>
+                <button class="btn btn-purple" onclick="showDeveloperAccessForm()">
+                    <i class="fas fa-code"></i>
+                    <span>Developer Access</span>
+                </button>
+            </div>
+            
+            <div id="developer-access-form" class="quiz-access-section">
+                <h3><i class="fas fa-user-secret"></i> Developer Login</h3>
+                <div class="password-container input-container">
+                    <input type="password" id="developerPassword" class="form-input" placeholder="Enter the Developer Password">
+                    <i class="fas fa-eye-slash input-icon" id="toggleDeveloperPassword"></i>
+                </div>
+                <button class="btn btn-purple" onclick="checkDeveloperPassword()">
+                    <span>Log In</span>
+                    <i class="fas fa-arrow-right"></i>
+                </button>
+                <div id="dev-error-box" class="error-box">
+                    <i class="fas fa-exclamation-circle"></i> Invalid developer password.
+                </div>
+            </div>
+            
+            <div id="quiz-access-form" class="quiz-access-section">
+                <h3><i class="fas fa-key"></i> Enter Quiz Access Code</h3>
+                <div class="password-container input-container">
+                    <input type="password" id="quizAccessCode" class="form-input" placeholder="Enter your 12-Digit Quiz Access Code here">
+                    <i class="fas fa-eye-slash input-icon" id="toggleQuizAccessCode"></i>
+                </div>
+                <button class="btn btn-primary" onclick="accessQuiz(document.getElementById('quizAccessCode').value)">
+                    <span>Access Quiz</span>
+                    <i class="fas fa-arrow-right"></i>
+                </button>
+                <div id="quiz-error-box" class="error-box">
+                    <i class="fas fa-exclamation-circle"></i> Invalid quiz access code.
+                </div>
+            </div>
+            
+        </div>
+
+        <div id="registration-page" class="page">
+            <div class="promo-banner">
+                <h2><i class="fas fa-graduation-cap"></i> Unlock Your Potential with WHITE COAT WARRIORS</h2>
+                <p>Boost your preparation with WHITE COAT WARRIORS's realistic online tests, crafted by experts to mirror the actual exam's pattern and challenge. Experience instant feedback, detailed analysis, and flexible online access – your pathway to confidence and success!</p>
+            </div>
+            
+            <h2><i class="fas fa-user-edit"></i> Student Registration</h2>
+            <p>Please provide your details to register</p>
+            
+            <div class="form-group">
+                <label class="form-label"><i class="fas fa-user"></i> Student Name</label>
+                <input type="text" id="studentName" class="form-input" placeholder="Enter your full name">
+            </div>
+            <div class="form-group">
+                <label class="form-label"><i class="fas fa-user-friends"></i> Father Name</label>
+                <input type="text" id="fatherName" class="form-input" placeholder="Enter your father's name">
+            </div>
+            <div class="form-group">
+                <label class="form-label"><i class="fas fa-envelope"></i> Email Address</label>
+                <input type="email" id="email" class="form-input" placeholder="Enter your email address">
+            </div>
+            <div class="form-group">
+                <label class="form-label"><i class="fas fa-phone"></i> Mobile Number (WhatsApp)</label>
+                <input type="tel" id="mobile" class="form-input" placeholder="+92XXXXXXXXXX">
+            </div>
+            <div class="form-group">
+                <label class="form-label"><i class="fas fa-city"></i> City / District</label>
+                <input type="text" id="city" class="form-input" placeholder="Enter your city/district">
+            </div>
+            <button class="btn btn-primary" onclick="handleRegistration()">
+                <span>Submit to Get Access to Quiz</span>
+                <i class="fas fa-arrow-right"></i>
+            </button>
+            <button class="btn btn-red" style="margin-top: 3.75px;" onclick="showPage('signin-page')">
+                <i class="fas fa-chevron-left"></i> Back to Home
+            </button>
+        </div>
+
+        <div id="quiz-page" class="page">
+            <div class="promo-banner">
+                <h2><i class="fas fa-graduation-cap"></i> Unlock Your Potential with WHITE COAT WARRIORS</h2>
+                <p>Boost your preparation with WHITE COAT WARRIORS's realistic online tests, crafted by experts to mirror the actual exam's pattern and challenge. Experience instant feedback, detailed analysis, and flexible online access – your pathway to confidence and success!</p>
+            </div>
+
+            <div class="quiz-header">
+                <div class="quiz-title-container">
+                    <h2 id="quiz-title"></h2>
+                    <div class="quiz-info">
+                        <span><i class="fas fa-book"></i> Subject: <span id="quiz-subject">English Grammar</span></span>
+                        <span><i class="fas fa-clock"></i> Per MCQ: <span id="per-mcq-time">1</span> Minute</span>
+                    </div>
+                </div>
+            </div>
+            <div class="timer-container">
+                <div class="timer" id="question-timer">60</div>
+                <div class="timer total-timer" id="timer">40:00</div>
+            </div>
+
+            <div class="progress-container">
+                <div class="progress-bar" id="quiz-progress"></div>
+            </div>
+
+            <div class="question-nav" id="question-nav"></div>
+            
+            <div class="question-container">
+                <div class="question-text" id="question-text"></div>
+                <div class="options-container" id="options-container"></div>
+                <div class="reasoning" id="reasoning">
+                    <div class="reasoning-title"><i class="fas fa-lightbulb"></i> Explanation:</div>
+                    <div id="reasoning-text"></div>
+                </div>
+            </div>
+            
+            <div class="navigation-buttons">
+                <button class="nav-btn btn-back" onclick="navigateQuestion('prev')">
+                    <i class="fas fa-arrow-left"></i> Back
+                </button>
+                <button class="nav-btn btn-next" onclick="navigateQuestion('next')">
+                    Next <i class="fas fa-arrow-right"></i>
+                </button>
+                <button class="nav-btn btn-reasoning disabled" id="reasoning-btn" onclick="toggleReasoning()">
+                    <i class="fas fa-lightbulb"></i> Reasoning
+                </button>
+                <button class="nav-btn btn-submit" onclick="submitTest()">
+                    Submit <i class="fas fa-paper-plane"></i>
+                </button>
+            </div>
+        </div>
+
+        <div id="results-page" class="page">
+            <div class="results-header-buttons">
+                <a id="website-link" href="#" target="_blank" class="btn btn-primary"><i class="fas fa-globe"></i> Website</a>
+                <a id="whatsapp-contact-link" href="#" target="_blank" class="btn btn-whatsapp"><i class="fab fa-whatsapp"></i> Whatsapp Contact</a>
+                <a id="whatsapp-community-link" href="#" target="_blank" class="btn btn-whatsapp"><i class="fas fa-users"></i> Whatsapp Community</a>
+            </div>
+            
+            <div class="quick-stats">
+                <div class="stat-card correct">
+                    <div class="stat-value" id="correct-count">0</div>
+                    <div class="stat-label">Correct</div>
+                </div>
+                <div class="stat-card incorrect">
+                    <div class="stat-value" id="incorrect-count">0</div>
+                    <div class="stat-label">Incorrect</div>
+                </div>
+                <div class="stat-card unanswered">
+                    <div class="stat-value" id="unanswered-count">0</div>
+                    <div class="stat-label">Unanswered</div>
+                </div>
+            </div>
+            
+            <div class="performance-meter">
+                <div class="performance-fill" id="performance-fill"></div>
+            </div>
+            
+            <div class="result-card">
+                <h2><i class="fas fa-user-graduate"></i> Student Information</h2>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Field</th>
+                            <th>Detail</th>
+                        </tr>
+                    </thead>
+                    <tbody id="student-info-table"></tbody>
+                </table>
+            </div>
+
+            <div class="result-card">
+                <h2><i class="fas fa-chart-bar"></i> Test Results</h2>
+                <table>
+                    <tbody id="quiz-results-table"></tbody>
+                </table>
+            </div>
+            
+            <div class="result-actions">
+                <button class="btn btn-primary" onclick="restartTest()">
+                    <i class="fas fa-redo"></i> Retake Full Test
+                </button>
+                <button class="btn btn-primary" onclick="retakeIncorrect()">
+                    <i class="fas fa-bolt"></i> Retake Incorrect Questions
+                </button>
+                <button class="btn btn-primary" onclick="viewAllMcqs()">
+                    <i class="fas fa-clipboard-list"></i> View All MCQs
+                </button>
+            </div>
+        </div>
+
+        <div id="all-mcqs-page" class="page">
+            <h2><i class="fas fa-list-alt"></i> All MCQs and Solutions</h2>
+            <div class="all-mcqs-list" id="all-mcqs-list"></div>
+            <button class="btn btn-primary" onclick="showPage('results-page')">
+                <i class="fas fa-arrow-left"></i> Back to Results
+            </button>
+        </div>
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html><script>// ***************************************************************
+// !! IMPORTANT: GOOGLE APPS SCRIPT URL FOR DATA LOGGING !!
+const SHEET_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxH08_vQhw7nqJCy3igwm70zXI2Mwau8CvcIeXdZMF2dFm9bPfgWtP6En4GQZGKte7c/exec';
+// ***************************************************************
+
+// Quiz Data
+const quizData_WCW_BIO_0013 = [
+    {
+        question: "In organisms of significant size, why is simple diffusion inadequate for meeting the demands of internal transport, necessitating specialized systems?",
+        options: [
+            "Their metabolic rates are excessively low, demanding rapid nutrient supply.",
+            "The vast distance between exterior and internal cells makes efficient solute distribution challenging.",
+            "Their primary cellular processes occur exclusively in superficial layers, reducing need for deep transport.",
+            "They have evolved mechanisms to actively repel waste products, making transport systems redundant for excretion."
+        ],
+        correctAnswer: 1,
+        reasoning: "It's mentioned in Textbook theory as 'simple diffusion is insufficient for large organisms' due to the distances over which substances would need to travel, implying that the distance between exterior and internal cells makes efficient solute distribution challenging for large multicellular organisms."
+    },
+    {
+        question: "A comprehensive understanding of the internal transport network in humans requires the study of which two primary, interlinked biological systems?",
+        options: [
+            "The skeletal system and the muscular system.",
+            "The cardiovascular system and the lymphatic system.",
+            "The nervous system and the endocrine system.",
+            "The digestive system and the respiratory system."
+        ],
+        correctAnswer: 1,
+        reasoning: "It's mentioned in Textbook theory as the 'Components: Divided into the Cardiovascular System (heart, blood vessels, blood) and the Lymphatic System', forming the complete internal transport network."
+    },
+    {
+        question: "A medical professional specializing in pathologies affecting the heart and the extensive network of blood vessels would primarily be focusing their studies within which specialized field?",
+        options: [
+            "Gastroenterology, due to the metabolic impact on circulation.",
+            "Nephrology, considering the fluid balance regulated by blood.",
+            "Angiology, specifically concerning diseases of the cardiovascular system.",
+            "Pulmonology, given the heart's direct connection to lung function."
+        ],
+        correctAnswer: 2,
+        reasoning: "It's mentioned in Textbook theory as 'Angiology: The study of diseases of the cardiovascular system'."
+    },
+    {
+        question: "The heart is described as a 'fibromuscular organ'. What underlying characteristic does this term primarily convey about its structure and function?",
+        options: [
+            "Its outer surface is covered exclusively by fibrous connective tissue for protection.",
+            "It is composed of both muscular tissue for pumping and fibrous tissue for structural integrity.",
+            "It contains primarily smooth muscle, with only minor fibrous support.",
+            "Its function is solely dependent on fibrous elasticity, with muscle playing a secondary role."
+        ],
+        correctAnswer: 1,
+        reasoning: "It's mentioned in Textbook theory as the heart 'Functions as a pump, hollow, fibromuscular organ', implying a combination of muscle for contraction and fibrous tissue for structure and support."
+    },
+    {
+        question: "Given that the Greek name for the heart is 'cardia' and the Latin name is 'cor', which of the following clinical terms is most directly related to a condition affecting the heart itself?",
+        options: [
+            "Coronary thrombosis, a clot in the heart's nourishing vessels.",
+            "Cardiac arrhythmia, an irregular heartbeat.",
+            "Corpus luteum, a structure in the ovary.",
+            "Cardiomyopathy, a disease of the heart muscle."
+        ],
+        correctAnswer: 3,
+        reasoning: "It's mentioned in Textbook theory that the Greek name is 'cardia' (adjective cardiac) and Latin name 'cor' (adjective coronary). Cardiomyopathy (disease of heart muscle) uses 'cardio' derived from 'cardia', directly referencing the heart's muscle, while coronary thrombosis refers to the coronary vessels. Both A and D are related, but cardiomyopathy is a disease of the heart muscle itself, tying more directly to 'cardia'."
+    },
+    {
+        question: "An anatomical dissection reveals a conical organ with a blunt, rounded inferior point and a broader, flattened superior aspect. This morphology precisely describes which part of the human heart?",
+        options: [
+            "The pericardium, acting as a protective sac.",
+            "The apex and base of the heart.",
+            "The interventricular septum, separating the lower chambers.",
+            "The atrial chambers, superiorly located."
+        ],
+        correctAnswer: 1,
+        reasoning: "It's mentioned in Textbook theory that the heart's 'Shape: Cone-shaped with a blunt, rounded point (apex) and a larger flat part (base)'."
+    },
+    {
+        question: "The heart is precisely located within the thoracic cavity, specifically situated between the lungs. What crucial implication does this anatomical placement have for diagnostic imaging techniques?",
+        options: [
+            "It suggests that lung pathologies would never affect cardiac function.",
+            "It means X-rays are entirely ineffective for visualizing the heart.",
+            "The surrounding pulmonary tissue often complicates clear cardiac visualization, requiring specific angles or advanced methods.",
+            "The heart's position renders it impervious to external injury from the anterior thorax."
+        ],
+        correctAnswer: 2,
+        reasoning: "It's mentioned in Textbook theory that the heart's 'Location: Thoracic cavity, between the lungs'. This anatomical fact implies that lung tissue surrounds the heart, which would naturally make clear visualization challenging without specialized techniques (though the text does not explicitly state this consequence, it's a logical deduction from the provided location)."
+    },
+    {
+        question: "A patient presents with symptoms indicating increased friction during heartbeats, potentially leading to inflammation. Which specific component of the heart's protective layers is most likely dysfunctional, and what is its normal role?",
+        options: [
+            "The epicardium, which typically provides structural support to the myocardium.",
+            "The endocardium, whose smooth surface prevents turbulence within the chambers.",
+            "The pericardial fluid, normally present between the inner pericardial membranes to reduce friction.",
+            "The myocardium, as its contractions could generate friction without proper lubrication."
+        ],
+        correctAnswer: 2,
+        reasoning: "It's mentioned in Textbook theory that 'Pericardial fluid between the membranes reduces friction'. A dysfunction leading to increased friction would thus involve this fluid."
+    },
+    {
+        question: "Beyond the fibromuscular nature, the heart's internal architecture is defined by four distinct compartments. These chambers are functionally classified based on their primary role as either receiving or pumping, and their relative positions. Which statement accurately describes these divisions?",
+        options: [
+            "Two ventricles located superiorly for receiving blood, and two atria located inferiorly for pumping.",
+            "Two atria (entrance chambers) positioned superiorly, and two ventricles (pumping chambers) positioned inferiorly.",
+            "Four identical chambers, all involved equally in both receiving and pumping blood.",
+            "The heart has only two chambers: one atrium and one ventricle, divided by a central septum."
+        ],
+        correctAnswer: 1,
+        reasoning: "It's mentioned in Textbook theory that the heart has 'Four chambers: two atria (entrance chambers) and two ventricles (pumping chambers). Atria are superior to ventricles'."
+    },
+    {
+        question: "The thickest of the heart's three wall layers is critical for generating the force required to propel blood. This layer is distinguished by its cellular composition. Which layer is being described, and what is its primary cellular component?",
+        options: [
+            "Epicardium, composed of smooth serous membrane cells.",
+            "Myocardium, composed of specialized cardiac muscle cells.",
+            "Endocardium, formed by simple squamous epithelium.",
+            "Pericardium, consisting of inelastic fibrous tissue."
+        ],
+        correctAnswer: 1,
+        reasoning: "It's mentioned in Textbook theory that the 'Myocardium: Thick middle layer composed of cardiac muscle cells'."
+    },
+    {
+        question: "The innermost lining of the heart chambers must maintain a smooth, low-friction surface to facilitate unimpeded blood flow. This specialized lining is primarily composed of what type of tissue?",
+        options: [
+            "Stratified cuboidal epithelium over dense connective tissue.",
+            "Transitional epithelium designed for stretch and recoil.",
+            "Simple squamous epithelium overlying a connective tissue layer.",
+            "Pseudostratified columnar epithelium with cilia."
+        ],
+        correctAnswer: 2,
+        reasoning: "It's mentioned in Textbook theory that the 'Endocardium: Smooth inner surface of the chambers, simple squamous epithelium over connective tissue'."
+    },
+    {
+        question: "The functional demands placed on different heart chambers dictate their structural adaptations, particularly wall thickness. Which chamber exhibits the most significant structural adaptation in terms of wall thickness, and why?",
+        options: [
+            "The right atrium, being the first to receive systemic blood.",
+            "The left atrium, as it collects blood from the lungs.",
+            "The right ventricle, which pumps blood to the lungs.",
+            "The left ventricle, responsible for pumping blood to the entire body."
+        ],
+        correctAnswer: 3,
+        reasoning: "It's mentioned in Textbook theory that 'The left ventricle is the thickest (ratio 1:3 compared to right ventricle) as it pumps blood to the entire body'."
+    },
+    {
+        question: "Upon returning from the pulmonary circuit, oxygenated blood enters the heart. Which specific chamber first receives this blood, and through which set of vessels does it arrive?",
+        options: [
+            "Right Atrium, via the superior and inferior vena cava.",
+            "Left Atrium, via four pulmonary veins.",
+            "Right Ventricle, directly from the pulmonary trunk.",
+            "Left Ventricle, after passing through the aorta."
+        ],
+        correctAnswer: 1,
+        reasoning: "It's mentioned in Textbook theory that the 'Left Atrium: Receives oxygenated blood from four pulmonary veins'."
+    },
+    {
+        question: "Deoxygenated blood from the systemic circulation is collected and channeled into the heart's initial receiving chamber. Which three specific vessels deliver this blood to the right atrium?",
+        options: [
+            "Aorta, pulmonary arteries, and hepatic portal vein.",
+            "Superior vena cava, inferior vena cava, and coronary sinus.",
+            "Pulmonary veins, renal veins, and subclavian veins.",
+            "Carotid arteries, jugular veins, and femoral arteries."
+        ],
+        correctAnswer: 1,
+        reasoning: "It's mentioned in Textbook theory that the 'Right Atrium: Receives deoxygenated blood from the superior vena cava, inferior vena cava, and coronary sinus'."
+    },
+    {
+        question: "After being adequately oxygenated and receiving blood from its superior chamber, the left ventricle propels blood into the primary artery that distributes it throughout the systemic circuit. Which major vessel does the left ventricle open into?",
+        options: [
+            "Pulmonary trunk, for transport to the lungs.",
+            "Superior vena cava, to return to the right atrium.",
+            "Aorta, for distribution to the entire body.",
+            "Coronary sinus, to supply the heart muscle."
+        ],
+        correctAnswer: 2,
+        reasoning: "It's mentioned in Textbook theory that the 'Left Ventricle: Opens into the aorta'."
+    },
+    {
+        question: "Deoxygenated blood, collected from the systemic circulation and pumped by the right ventricle, is directed towards the lungs for gas exchange. Which major vessel initiates this pulmonary pathway from the right ventricle?",
+        options: [
+            "The aorta, as the largest systemic artery.",
+            "The pulmonary trunk, leading to the pulmonary arteries.",
+            "The superior vena cava, for upper body return.",
+            "The coronary sinus, supplying cardiac muscle."
+        ],
+        correctAnswer: 1,
+        reasoning: "It's mentioned in Textbook theory that the 'Right Ventricle: Opens into the pulmonary trunk'."
+    },
+    {
+        question: "The heart contains specialized internal partitions that ensure the separation of blood within its four chambers. What is the collective term for these structures that divide the atria and ventricles?",
+        options: [
+            "Valves, which regulate blood flow direction.",
+            "Papillary muscles, anchoring valve leaflets.",
+            "Septums, specifically the interatrial and interventricular divisions.",
+            "Chordae tendineae, connecting muscles to valves."
+        ],
+        correctAnswer: 2,
+        reasoning: "It's mentioned in Textbook theory that 'Septums: Interatrial septum (separates atria) and interventricular septum (separates ventricles)'."
+    },
+    {
+        question: "During the heart's pumping cycle, a critical mechanism prevents the backflow of blood from the ventricles into the atria. This function is primarily served by which set of valves?",
+        options: [
+            "The semilunar valves, at the exit of the ventricles.",
+            "The atrioventricular (AV) valves, located between atria and ventricles.",
+            "The aortic valve, specifically preventing aortic regurgitation.",
+            "The pulmonary valve, guarding the pulmonary artery."
+        ],
+        correctAnswer: 1,
+        reasoning: "It's mentioned in Textbook theory that 'Atrioventricular (AV) Valves: Prevent blood backflow into atria'."
+    },
+    {
+        question: "The right side of the heart contains a specific atrioventricular valve with three cusps, guarding the opening between its receiving and pumping chambers. What is this valve called?",
+        options: [
+            "The mitral valve, separating the left atrium and ventricle.",
+            "The bicuspid valve, also known as the mitral valve.",
+            "The tricuspid valve, located between the right atrium and right ventricle.",
+            "The pulmonary semilunar valve, at the pulmonary trunk."
+        ],
+        correctAnswer: 2,
+        reasoning: "It's mentioned in Textbook theory that the 'Tricuspid Valve: Between right atrium and right ventricle (3 cusps)'."
+    },
+    {
+        question: "On the left side of the heart, blood flows from the atrium to the ventricle through a valve that is also known by its alternative, more common name, indicating its two-cusp structure. What is this valve?",
+        options: [
+            "The tricuspid valve, guarding the right heart opening.",
+            "The pulmonary semilunar valve, leading to the lungs.",
+            "The aortic semilunar valve, opening to the aorta.",
+            "The bicuspid (Mitral) Valve, between left atrium and left ventricle."
+        ],
+        correctAnswer: 3,
+        reasoning: "It's mentioned in Textbook theory that the 'Bicuspid (Mitral) Valve: Between left atrium and left ventricle (2 cusps)'."
+    },
+    {
+        question: "During ventricular contraction, a specific set of muscular structures within the ventricles, connected to the AV valve cusps by fibrous cords, plays a vital role in preventing the valves from inverting into the atria. What are these muscular structures and their connecting cords?",
+        options: [
+            "Chordae tendineae, extending directly from the ventricular walls to the atria.",
+            "Papillary muscles, connected to AV valve cusps by chordae tendineae.",
+            "Interventricular septum, providing direct support to the valves.",
+            "Semilunar valves, which are inherently robust against eversion."
+        ],
+        correctAnswer: 1,
+        reasoning: "It's mentioned in Textbook theory that 'Papillary Muscles: Cone-shaped muscular pillars in ventricles, attached to AV valve cusps by chordae tendineae. Papillary muscles contract to prevent AV valves from opening into atria during ventricular contraction'."
+    },
+    {
+        question: "As blood is ejected from the ventricles into the great arteries, a specific type of valve prevents its subsequent backflow into the relaxing ventricular chambers. What are these valves called, and where are they located?",
+        options: [
+            "Atrioventricular valves, located between the atria and ventricles.",
+            "Bicuspid and tricuspid valves, preventing atrial regurgitation.",
+            "Semilunar valves, positioned between ventricles and their respective arteries.",
+            "Chordae tendineae, found within the ventricular lumen."
+        ],
+        correctAnswer: 2,
+        reasoning: "It's mentioned in Textbook theory that 'Semilunar Valves: Prevent blood backflow into ventricles from arteries'."
+    },
+    {
+        question: "Following the contraction of the right ventricle, blood is propelled into the pulmonary circulation. Which specific valve guards the entrance to the pulmonary trunk from the right ventricle?",
+        options: [
+            "The aortic semilunar valve, directing blood to the body.",
+            "The tricuspid valve, regulating flow into the right ventricle.",
+            "The pulmonary semilunar valve, initiating the pulmonary circuit.",
+            "The bicuspid (mitral) valve, controlling left heart flow."
+        ],
+        correctAnswer: 2,
+        reasoning: "It's mentioned in Textbook theory that the 'Pulmonary Semilunar Valve: Between right ventricle and pulmonary trunk'."
+    },
+    {
+        question: "Upon the vigorous contraction of the left ventricle, blood is propelled into the largest artery of the body to commence systemic circulation. Which specific valve regulates the exit of blood from the left ventricle into this artery?",
+        options: [
+            "The pulmonary semilunar valve, for lung circulation.",
+            "The tricuspid valve, on the right side of the heart.",
+            "The aortic semilunar valve, for systemic distribution.",
+            "The bicuspid (mitral) valve, regulating left atrial-ventricular flow."
+        ],
+        correctAnswer: 2,
+        reasoning: "It's mentioned in Textbook theory that the 'Aortic Semilunar Valve: Between left ventricle and aorta'."
+    },
+    {
+        question: "A globule of deoxygenated blood has just entered the right atrium. Which sequence accurately describes its subsequent path through the heart's right side and into the pulmonary circuit?",
+        options: [
+            "Right Atrium → Bicuspid Valve → Right Ventricle → Aortic Semilunar Valve → Aorta.",
+            "Right Atrium → Tricuspid Valve → Right Ventricle → Pulmonary Semilunar Valve → Pulmonary Trunk → Pulmonary Arteries.",
+            "Left Atrium → Bicuspid Valve → Left Ventricle → Aortic Semilunar Valve → Aorta.",
+            "Superior Vena Cava → Right Ventricle → Tricuspid Valve → Pulmonary Trunk → Lungs."
+        ],
+        correctAnswer: 1,
+        reasoning: "It's mentioned in Textbook theory under 'Deoxygenated Blood Pathway': 'Superior/Inferior Vena Cava → Right Atrium → Tricuspid Valve → Right Ventricle → Pulmonary Semilunar Valve → Pulmonary Trunk → Pulmonary Arteries → Lungs'."
+    },
+    {
+        question: "A molecule of oxygen just diffused into a red blood cell in the lungs. What is the correct path it will take to reach the left ventricle for systemic distribution?",
+        options: [
+            "Lungs → Pulmonary Arteries → Right Atrium → Tricuspid Valve → Right Ventricle.",
+            "Lungs → Four Pulmonary Veins → Left Atrium → Bicuspid Valve → Left Ventricle.",
+            "Lungs → Aorta → Left Atrium → Aortic Semilunar Valve → Left Ventricle.",
+            "Lungs → Pulmonary Trunk → Left Atrium → Pulmonary Semilunar Valve → Left Ventricle."
+        ],
+        correctAnswer: 1,
+        reasoning: "It's mentioned in Textbook theory under 'Oxygenated Blood Pathway': 'Lungs → Four Pulmonary Veins → Left Atrium → Bicuspid Valve → Left Ventricle → Aortic Semilunar Valve → Aorta → Body'."
+    },
+    {
+        question: "The heart's remarkable ability to simultaneously manage two distinct circulatory pathways is often described as operating as a 'double pump'. This term specifically refers to what dual function?",
+        options: [
+            "Both atria contracting simultaneously, followed by both ventricles.",
+            "The heart pumping blood to the brain and to the limbs independently.",
+            "The right ventricle sending blood to the lungs (pulmonary circuit) and the left ventricle sending blood to the body (systemic circuit).",
+            "The heart resting for half of the cardiac cycle and pumping for the other half."
+        ],
+        correctAnswer: 2,
+        reasoning: "It's mentioned in Textbook theory that the 'Double Pump: The heart acts as a double pump, with the right ventricle sending blood to the lungs (pulmonary circuit) and the left ventricle sending blood to the body (systemic circuit)'."
+    },
+    {
+        question: "The cardiac cycle encompasses a precise sequence of mechanical and electrical events in one complete heartbeat. This cycle fundamentally involves which alternating actions of the heart chambers?",
+        options: [
+            "Constant contraction of both atria and ventricles.",
+            "Alternating relaxation (passive filling) and contraction (active propulsion).",
+            "Simultaneous contraction of all four chambers followed by a period of complete rest.",
+            "Only ventricular contraction, with atria remaining passively filled."
+        ],
+        correctAnswer: 1,
+        reasoning: "It's mentioned in Textbook theory that the 'Cardiac Cycle: The sequence of events in one complete heartbeat, involving alternating relaxation (passive filling) and contraction (active propulsion)'."
+    },
+    {
+        question: "During the phase of atrial systole, a critical event occurs that contributes to optimal ventricular filling. What is the primary action of the atria during this phase, and what is the state of the atrioventricular valves?",
+        options: [
+            "Atria relax and fill with blood; AV valves are closed.",
+            "Atria contract, pushing blood into relaxed ventricles; AV valves are open.",
+            "Ventricles contract, ejecting blood; AV valves are open.",
+            "Semilunar valves close, preventing backflow into atria; AV valves remain open."
+        ],
+        correctAnswer: 1,
+        reasoning: "It's mentioned in Textbook theory that during 'Atrial Systole: Atria contract, pushing blood into relaxed ventricles. AV valves are open'."
+    },
+    {
+        question: "The onset of ventricular systole is characterized by a rapid increase in intraventricular pressure. This pressure change immediately leads to which specific valvular event that produces the first heart sound?",
+        options: [
+            "Opening of the semilunar valves, allowing blood ejection.",
+            "Closure of the atrioventricular (AV) valves, preventing backflow into atria.",
+            "Relaxation of the atria, as they begin to refill with blood.",
+            "Contraction of papillary muscles, pulling on chordae tendineae without valve closure."
+        ],
+        correctAnswer: 1,
+        reasoning: "It's mentioned in Textbook theory that during 'Ventricular Systole: Ventricles contract, pressure rises, closing AV valves ('lub' sound), then opening semilunar valves to eject blood'. The first sound is caused by the closing of AV valves."
+    },
+    {
+        question: "Following ventricular ejection, the ventricles enter a relaxation phase, causing a drop in pressure. This pressure change directly triggers the closure of which specific valves, producing the second heart sound?",
+        options: [
+            "Atrioventricular valves, signaling the beginning of diastole.",
+            "Bicuspid valve, specifically on the left side.",
+            "Semilunar valves, preventing arterial blood from re-entering the ventricles.",
+            "Tricuspid valve, preventing right atrial backflow."
+        ],
+        correctAnswer: 2,
+        reasoning: "It's mentioned in Textbook theory that during 'Ventricular Diastole: Ventricles relax, pressure drops, semilunar valves close ('dub' sound), then AV valves open to allow ventricular filling'. Also, 'Second Sound ('Dub'): Caused by the closing of aortic and pulmonary semilunar valves at the end of systole'."
+    },
+    {
+        question: "The distinct 'Lub' sound heard during a cardiac cycle is a direct auditory manifestation of which crucial mechanical event within the heart?",
+        options: [
+            "The opening of the semilunar valves at the onset of ejection.",
+            "The closure of the atrioventricular valves as ventricular contraction begins.",
+            "The rushing of blood into the ventricles during passive filling.",
+            "The contraction of the atrial musculature during systole."
+        ],
+        correctAnswer: 1,
+        reasoning: "It's mentioned in Textbook theory under 'Heart Sounds (Science Titbits)': 'First Sound ('Lub'): Caused by the closing of atrioventricular valves at the beginning of ventricular systole'."
+    },
+    {
+        question: "The 'Dub' sound, marking the end of ventricular contraction, provides acoustic evidence of which specific valvular action?",
+        options: [
+            "The rapid opening of the AV valves to allow ventricular filling.",
+            "The closure of the aortic and pulmonary semilunar valves.",
+            "The sudden relaxation of the ventricular myocardium.",
+            "The forceful ejection of blood into the systemic circulation."
+        ],
+        correctAnswer: 1,
+        reasoning: "It's mentioned in Textbook theory under 'Heart Sounds (Science Titbits)': 'Second Sound ('Dub'): Caused by the closing of aortic and pulmonary semilunar valves at the end of systole'."
+    },
+    {
+        question: "A typical human cardiac cycle completes in approximately 0.7 to 0.8 seconds. This rapid sequence of events includes a period of rest for the heart muscle. What is the approximate duration of this crucial 'rest' period between heartbeats?",
+        options: [
+            "0.05 to 0.1 seconds.",
+            "0.1 to 0.3 seconds.",
+            "0.5 to 0.6 seconds.",
+            "The heart muscle experiences no rest period during a normal cycle."
+        ],
+        correctAnswer: 1,
+        reasoning: "It's mentioned in Textbook theory that the 'Normal Duration: 0.7 to 0.8 seconds (cardiac cycle), with 0.1 to 0.3 seconds of heart muscle rest between beats'."
+    },
+    {
+        question: "The heart muscle possesses an inherent ability to initiate its own contractions, independent of external nervous stimulation. This fundamental property is known as:",
+        options: [
+            "Neurogenic regulation, requiring brain input.",
+            "Myogenic rhythmicity, originating within the muscle itself.",
+            "Reflex arc stimulation, relying on sensory feedback.",
+            "Synaptic transmission, through direct neural innervation."
+        ],
+        correctAnswer: 1,
+        reasoning: "It's mentioned in Textbook theory that 'Myogenic: Cardiac muscles have intrinsic rhythmicity, meaning contractions originate within the muscle itself without extrinsic nerve stimulation'."
+    },
+    {
+        question: "The primary pacemaker of the heart, responsible for initiating the electrical impulses that drive the cardiac cycle, is located in a specific region of the right atrium. Which structure holds this critical function?",
+        options: [
+            "The Atrioventricular (AV) node, acting as a relay station.",
+            "The Sinoatrial (SA) node, generating action potentials.",
+            "The Bundle of His, distributing impulses to the ventricles.",
+            "The Purkinje fibres, ensuring rapid ventricular contraction."
+        ],
+        correctAnswer: 1,
+        reasoning: "It's mentioned in Textbook theory that the 'Sinoatrial (SA) Node: Located in the upper right atrial wall. It is the pacemaker of the heart, initiating action potentials'."
+    },
+    {
+        question: "After the SA node initiates an action potential, the impulse travels across the atria to a specialized node located near the junction of the right atrium and right ventricle. What is the crucial function of this second node?",
+        options: [
+            "To immediately transmit the impulse to the ventricles without delay.",
+            "To act as a backup pacemaker in case of SA node failure.",
+            "To receive action potentials from the atria and introduce a vital delay.",
+            "To directly innervate the ventricular muscle for contraction."
+        ],
+        correctAnswer: 2,
+        reasoning: "It's mentioned in Textbook theory that the 'Atrioventricular (AV) Node: Located near the junction of the right atrium and right ventricle. It receives action potentials from the atria'."
+    },
+    {
+        question: "A critical delay of approximately 0.11 seconds occurs at the AV node during the cardiac conduction pathway. What is the most significant physiological consequence of this specific delay?",
+        options: [
+            "It allows for complete relaxation of the ventricles before atrial contraction.",
+            "It prevents the SA node from firing too rapidly, regulating heart rate.",
+            "It ensures that atrial contraction fully completes before ventricular contraction begins, optimizing ventricular filling.",
+            "It provides time for oxygen and nutrient exchange in the atria."
+        ],
+        correctAnswer: 2,
+        reasoning: "It's mentioned in Textbook theory that 'A delay of 0.11 seconds occurs at the AV node, allowing atrial contraction to complete before ventricular contraction begins'."
+    },
+    {
+        question: "The electrical impulse, after being delayed at the AV node, is then transmitted to a specific bundle that connects the AV node to the interventricular septum, where it further divides. What is this bundle called?",
+        options: [
+            "The Sinoatrial (SA) node, the heart's primary pacemaker.",
+            "The Purkinje fibres, responsible for ventricular muscle activation.",
+            "The Atrioventricular bundle (Bundle of His), facilitating ventricular conduction.",
+            "The cardiac plexus, a network of autonomic nerves."
+        ],
+        correctAnswer: 2,
+        reasoning: "It's mentioned in Textbook theory that the 'Atrioventricular Bundle (Bundle of His): Connects the AV node to the interventricular septum, where it divides into right and left bundle branches'."
+    },
+    {
+        question: "The terminal branches of the cardiac conduction system are large-diameter cardiac muscle fibres that rapidly spread action potentials throughout the ventricular walls. What are these specialized fibres, and what is their functional importance?",
+        options: [
+            "Bundle of His, initiating ventricular depolarization.",
+            "SA node, setting the overall heart rhythm.",
+            "Purkinje fibres, ensuring coordinated and rapid ventricular contraction.",
+            "Chordae tendineae, mechanically connecting valves."
+        ],
+        correctAnswer: 2,
+        reasoning: "It's mentioned in Textbook theory that 'Purkinje Fibres: Terminal branches of the bundle branches, large-diameter cardiac muscle fibres that rapidly conduct action potentials to the ventricular walls, ensuring coordinated contraction'."
+    },
+    {
+        question: "Trace the correct sequence of electrical impulse propagation through the heart's conducting system, starting from its initiation.",
+        options: [
+            "AV node → SA node → Bundle of His → Purkinje fibres.",
+            "SA node → Atria → AV node → Bundle of His → Purkinje fibres → Ventricular walls.",
+            "Purkinje fibres → Bundle of His → AV node → SA node.",
+            "Atria → SA node → AV node → Ventricular walls directly."
+        ],
+        correctAnswer: 1,
+        reasoning: "It's mentioned in Textbook theory under 'Action Potential Pathway & Delays': 'Action potentials originate in the SA node. Travel across the atria to the AV node... then pass through the Bundle of His, bundle branches, and Purkinje fibres to the ventricular walls'."
+    },
+    {
+        question: "Blood vessels are categorized by their function and structure. Which of the following statements accurately characterizes arteries?",
+        options: [
+            "They appear blue under the skin and carry blood towards the heart.",
+            "They are thin-walled, contain valves, and are generally superficial.",
+            "They carry blood away from the heart, are typically pink, situated within muscles, and generally lack valves.",
+            "They are primarily endothelial tubes, facilitating direct material exchange with tissues."
+        ],
+        correctAnswer: 2,
+        reasoning: "It's mentioned in Textbook theory that 'Arteries: Carry blood away from the heart... Pink in color, situated within muscles... Arteries (and their lumens) generally have no valves'."
+    },
+    {
+        question: "The middle layer of an artery, known as the tunica media, is critical for regulating blood flow and pressure. What is its primary structural composition?",
+        options: [
+            "A single layer of simple squamous epithelium for smooth flow.",
+            "White fibrous connective tissue for outer protection.",
+            "Many layers of circular smooth muscle cells and elastic fibres.",
+            "Sparse endothelial cells and collagen fibres."
+        ],
+        correctAnswer: 2,
+        reasoning: "It's mentioned in Textbook theory that the 'Tunica Media (Middle): Many layers of circular smooth muscle cells and elastic fibres'."
+    },
+    {
+        question: "The innermost layer of an artery, the tunica intima, provides a smooth surface for blood passage. This layer is composed of which specific tissues?",
+        options: [
+            "Stratified squamous epithelium and thick collagen bundles.",
+            "Simple squamous epithelium and elastic fibres (elastin).",
+            "Dense irregular connective tissue and smooth muscle cells.",
+            "Circularly arranged smooth muscle and collagen."
+        ],
+        correctAnswer: 1,
+        reasoning: "It's mentioned in Textbook theory that the 'Tunica Intima (Innermost): Simple squamous epithelium and elastic fibres (elastin)'."
+    },
+    {
+        question: "Capillaries are the sites of crucial material exchange between blood and tissues. What unique structural features define their walls, enabling this function, and how do red blood cells typically traverse them?",
+        options: [
+            "Thick, muscular walls with extensive elastic fibers; RBCs pass in clumps.",
+            "Triple-layered walls including smooth muscle; RBCs flow rapidly in multiple rows.",
+            "Walls primarily composed of endothelial cells; RBCs flow through in a single file.",
+            "Highly permeable walls with numerous valves; RBCs are shunted past them."
+        ],
+        correctAnswer: 2,
+        reasoning: "It's mentioned in Textbook theory that 'Capillaries: Wall Structure: Primarily endothelial cells... Red blood cells flow through in a single file'."
+    },
+    {
+        question: "Veins differ from arteries in several key aspects. Which statement accurately describes a characteristic typical of veins?",
+        options: [
+            "They are generally deep within muscles and appear pink.",
+            "They consistently have a thicker tunica media than arteries.",
+            "They return blood to the heart, appear blue under the skin, and are generally not deep in muscles.",
+            "They actively pump blood against gravity with high pressure."
+        ],
+        correctAnswer: 2,
+        reasoning: "It's mentioned in Textbook theory that 'Veins: Characteristics: Appear blue under the skin, generally not deep in muscles. Venules collect blood from capillaries.' and 'Veins: Return blood to the heart'."
+    },
+    {
+        question: "A significant structural difference between the walls of veins and arteries, reflecting their differing pressure environments, is observed in which specific layer?",
+        options: [
+            "The tunica intima, which is consistently thicker in veins.",
+            "The tunica adventitia, which is absent in veins.",
+            "The tunica media, which is typically thinner in veins, containing less smooth muscle and elastic fibres.",
+            "The tunica media, which is extensively calcified in veins but not arteries."
+        ],
+        correctAnswer: 2,
+        reasoning: "It's mentioned in Textbook theory that 'Veins: Wall Structure (Tunics): Similar to arteries but with a thinner Tunica Media'."
+    },
+    {
+        question: "Many veins, particularly those in the lower body, contain specialized structures to prevent the backflow of blood against gravity. What are these structures, and in which specific veins are they commonly found?",
+        options: [
+            "Arterial sphincters, present in all major veins.",
+            "Semilunar valves, found in veins with diameters greater than 2mm, especially below the heart.",
+            "Bicuspid valves, located only in the vena cavae.",
+            "Elastic laminae, which are exclusively found in veins above the heart."
+        ],
+        correctAnswer: 1,
+        reasoning: "It's mentioned in Textbook theory that 'Valves in Veins: Veins with diameters greater than 2mm (especially in the lower part of the body, abdomen, hind limbs) contain semilunar valves that allow blood flow toward the heart and prevent backflow. No valves above the heart'."
+    },
+    {
+        question: "Given the low blood pressure within the venous system, several mechanisms are crucial for facilitating the return of blood to the heart, particularly from the lower extremities. Which combination of factors effectively aids this process?",
+        options: [
+            "High arterial pressure and active venous pumping.",
+            "Gravity, continuous arterial constriction, and inherent venous elasticity.",
+            "Gravity, semilunar valves, and muscular contraction.",
+            "Osmotic pressure gradients and arterial vasodilation."
+        ],
+        correctAnswer: 2,
+        reasoning: "It's mentioned in Textbook theory that 'Blood flow is aided by gravity, semilunar valves, and muscular contraction due to low blood pressure'."
+    },
+    {
+        question: "A physiological response resulting in a decrease in blood vessel diameter and a reduction in blood flow is primarily mediated by which specific cellular action within the vessel walls?",
+        options: [
+            "Relaxation of endothelial cells in the tunica intima.",
+            "Contraction of smooth muscle in the tunica media.",
+            "Dilation of elastic fibres in the tunica adventitia.",
+            "Increased permeability of capillaries, reducing overall flow."
+        ],
+        correctAnswer: 1,
+        reasoning: "It's mentioned in Textbook theory that 'Vasoconstriction: Decrease in blood vessel diameter -> reduced blood flow' and 'Mechanism: Contraction or relaxation of smooth muscle in the tunica media'."
+    },
+    {
+        question: "An increase in blood vessel diameter, leading to enhanced blood flow, is a process known as vasodilation. This phenomenon is directly caused by what cellular event within the vessel wall?",
+        options: [
+            "Contraction of circular smooth muscle cells in the tunica media.",
+            "Relaxation of circular smooth muscle cells in the tunica media.",
+            "Thickening of the tunica adventitia, increasing lumen size.",
+            "Active absorption of fluid by endothelial cells."
+        ],
+        correctAnswer: 1,
+        reasoning: "It's mentioned in Textbook theory that 'Vasodilation: Increase in blood vessel diameter -> increased blood flow' and 'Mechanism: Contraction or relaxation of smooth muscle in the tunica media'."
+    },
+    {
+        question: "Among the following, which hormone is described as a powerful vasoconstrictor, capable of significantly reducing blood vessel diameter?",
+        options: [
+            "Histamine, a potent vasodilator.",
+            "Kinins, known for their powerful vasodilatory effects.",
+            "Norepinephrine, a powerful vasoconstrictor.",
+            "Most prostaglandins, which primarily cause vasodilation."
+        ],
+        correctAnswer: 2,
+        reasoning: "It's mentioned in Textbook theory that 'Vasoconstrictors: Hormones like norepinephrine (powerful) and epinephrine (less so)'."
+    },
+    {
+        question: "Which group of agents is primarily known for inducing vasodilation, thereby increasing blood vessel diameter and enhancing blood flow?",
+        options: [
+            "Norepinephrine and certain prostaglandins.",
+            "Kinins, histamine, and most prostaglandins.",
+            "Epinephrine and angiotensin II.",
+            "Endothelin and thromboxane."
+        ],
+        correctAnswer: 1,
+        reasoning: "It's mentioned in Textbook theory that 'Vasodilators: Kinins (powerful), histamine, most prostaglandins'."
+    },
+    {
+        question: "At the microscopic level of the microcirculation, specific smooth muscle cells are strategically located at the origin of capillary branches. What is the function of these 'precapillary sphincters'?",
+        options: [
+            "They prevent blood backflow in veins.",
+            "They initiate the formation of new capillaries.",
+            "They open and close to regulate blood flow into capillaries based on local needs.",
+            "They serve as sites for gas exchange in the absence of capillaries."
+        ],
+        correctAnswer: 2,
+        reasoning: "It's mentioned in Textbook theory that 'Precapillary Sphincter (12.2.5): Smooth muscle cells located at the origin of capillary branches from metarterioles. They open and close to regulate blood flow into capillaries'."
+    },
+    {
+        question: "The dynamic process involving the cyclic opening and closing of precapillary sphincters and metarterioles, with its duration adapting to tissue metabolic needs, is termed what?",
+        options: [
+            "Perfusion pressure, the force driving blood flow.",
+            "Microcirculation, the overall flow in small vessels.",
+            "Vasomotion, regulating capillary blood distribution.",
+            "Autoregulation, controlling overall organ blood flow."
+        ],
+        correctAnswer: 2,
+        reasoning: "It's mentioned in Textbook theory that 'Vasomotion: Cyclic opening and closing of precapillary sphincters and metarterioles, with duration proportional to tissue metabolic needs'."
+    },
+    {
+        question: "The pulmonary circuit is a distinct vascular pathway. What specific route does blood follow in this circuit?",
+        options: [
+            "From the heart to all other parts of the body and back.",
+            "From the lungs to the heart and then to the body.",
+            "From the heart to the lungs and back to the heart.",
+            "From the digestive tract to the liver and then to the heart."
+        ],
+        correctAnswer: 2,
+        reasoning: "It's mentioned in Textbook theory that the 'Pulmonary Circuit' is 'heart to lungs and back'."
+    },
+    {
+        question: "The systemic circuit represents the body's largest circulatory pathway. It describes the flow of blood between which points?",
+        options: [
+            "Between the heart and the lungs only.",
+            "Between the heart and all other parts of the body, then back to the heart.",
+            "Exclusively within the coronary arteries and veins.",
+            "Only through the lymphatic vessels to filter lymph."
+        ],
+        correctAnswer: 1,
+        reasoning: "It's mentioned in Textbook theory that the 'Systemic Circuit' is 'heart to all other parts of the body and back'."
+    },
+    {
+        question: "An individual experiencing intense apprehension or rage might exhibit flushed, red skin due to increased blood flow. This specific physiological response is linked to which vascular phenomenon?",
+        options: [
+            "Vasoconstriction caused by reduced sympathetic activity.",
+            "Vasodilation induced by epinephrine secretion and sympathetic vasodilator fibres activating acetylcholine in skeletal muscles.",
+            "Localized capillary rupture due to extreme emotional stress.",
+            "Reduced metabolic activity in skin tissues, leading to heat accumulation."
+        ],
+        correctAnswer: 1,
+        reasoning: "It's mentioned in Textbook theory that 'Vasodilation (e.g., apprehension, rage): Due to epinephrine secretion, sympathetic vasodilator fibres activating acetylcholine in skeletal muscles, leading to heat loss and red skin'."
+    },
+    {
+        question: "Interstitial fluid is derived from blood capillaries through filtration and diffusion. How does its composition fundamentally compare to blood plasma, particularly concerning protein content?",
+        options: [
+            "It contains significantly higher protein concentrations than plasma, attracting more water.",
+            "It is identical in composition to plasma, including protein levels.",
+            "It is similar to plasma but with much lower protein concentrations, as proteins do not easily pass capillary walls.",
+            "It lacks all electrolytes and nutrients, serving primarily as a waste conduit."
+        ],
+        correctAnswer: 2,
+        reasoning: "It's mentioned in Textbook theory that 'Interstitial Fluid Composition: Similar to plasma, but with much lower protein concentrations (proteins do not easily pass capillary walls)'."
+    },
+    {
+        question: "The interstitial fluid plays a crucial role in the immediate environment of body cells. What is its primary function in facilitating cellular processes and waste removal?",
+        options: [
+            "To selectively absorb only waste products from cells.",
+            "To serve as a rapid transport medium for water, electrolytes, nutrients, and gases, facilitating material exchange.",
+            "To act as a permanent storage reservoir for excess proteins and lipids.",
+            "To exclusively prevent the movement of all substances between blood and cells."
+        ],
+        correctAnswer: 1,
+        reasoning: "It's mentioned in Textbook theory that 'Interstitial Fluid Function: Rapid transport medium for water, electrolytes, nutrients, cellular excreta, oxygen, carbon dioxide. Facilitates material exchange between blood, interstitial fluid, and body cells'."
+    },
+    {
+        question: "Approximately 30 liters of fluid pass from blood capillaries into the interstitial space daily, with 27 liters returning to the blood capillaries. What happens to the remaining volume of fluid, and what does it become?",
+        options: [
+            "It is reabsorbed directly into tissue cells for metabolic processes.",
+            "It remains permanently in the interstitial space, causing edema.",
+            "The remaining 3 liters enter lymphatic capillaries and become lymph.",
+            "It evaporates from the body surface through the skin."
+        ],
+        correctAnswer: 2,
+        reasoning: "It's mentioned in Textbook theory that 'Lymph Formation: Approximately 30 liters of fluid pass from blood capillaries to interstitial space daily; 27 liters return to blood capillaries; the remaining 3 liters enter lymphatic capillaries and become lymph'."
+    },
+    {
+        question: "Lymphatic capillaries are structurally distinct from blood capillaries, a feature crucial for their function. Which characteristic defines lymphatic capillaries and enables fluid entry while preventing its exit?",
+        options: [
+            "They possess a thick, continuous basement membrane, similar to blood capillaries.",
+            "They have tightly joined endothelial cells with no gaps.",
+            "They lack a basement membrane, are more permeable, and have a one-way valve epithelium.",
+            "They actively pump lymph outwards using muscular walls."
+        ],
+        correctAnswer: 2,
+        reasoning: "It's mentioned in Textbook theory that 'Lymph Capillaries: Begin in tissues, lack a basement membrane (unlike blood capillaries), are more permeable, and have a one-way valve epithelium allowing fluid entry but preventing exit'."
+    },
+    {
+        question: "As lymphatic capillaries merge, they form larger lymphatic vessels. What distinctive macroscopic feature do these larger vessels share with small veins, and what causes this appearance?",
+        options: [
+            "They have thick, muscular walls that give them a smooth, uniform appearance.",
+            "They appear 'beaded' due to the presence of one-way valves along their length.",
+            "They are characterized by a vibrant red color, indicating oxygenated fluid.",
+            "They exhibit pulsations similar to arteries, reflecting intrinsic pumping."
+        ],
+        correctAnswer: 1,
+        reasoning: "It's mentioned in Textbook theory that 'Lymph Vessels: Larger vessels formed by joining capillaries; resemble small veins; have a 'beaded' appearance due to one-way valves along their length'."
+    },
+    {
+        question: "Lymph nodes are strategically distributed along lymphatic vessels and perform several vital roles. Which of the following is NOT a primary function of lymph nodes?",
+        options: [
+            "Filtering lymph to remove bacteria and other foreign materials.",
+            "Serving as sites for lymphocyte assembly, function, and proliferation.",
+            "Producing red blood cells for systemic circulation.",
+            "Facilitating immune responses by exposing lymphocytes to antigens."
+        ],
+        correctAnswer: 2,
+        reasoning: "It's mentioned in Textbook theory that 'Lymph Nodes: Function: Filter lymph, remove bacteria and other materials, and serve as sites for lymphocyte assembly, function, and proliferation'. They do not produce red blood cells."
+    },
+    {
+        question: "The largest lymphatic vessel in the human body collects lymph from an extensive region. Which body parts are drained by the thoracic duct?",
+        options: [
+            "The entire right side of the body, including the head and neck.",
+            "Only the lower limbs and abdomen.",
+            "The lower limbs, abdomen, left thorax, left upper extremity, and left head/neck.",
+            "Exclusively the digestive tract, delivering absorbed fats to the bloodstream."
+        ],
+        correctAnswer: 2,
+        reasoning: "It's mentioned in Textbook theory that the 'Thoracic Duct: Drains lower limbs, abdomen, left thorax, left upper extremity, and left head/neck. Ends by entering the left subclavian vein'."
+    },
+    {
+        question: "Which major lymphatic duct is described as shorter and smaller, responsible for draining lymph from the right upper quadrant of the body before opening into the right subclavian vein?",
+        options: [
+            "The thoracic duct, as the main lymphatic collector.",
+            "The cisterna chyli, a major lymphatic sac.",
+            "The right lymphatic duct, draining specific upper right regions.",
+            "The intestinal lymphatic trunk, for abdominal drainage."
+        ],
+        correctAnswer: 2,
+        reasoning: "It's mentioned in Textbook theory that the 'Right Lymphatic Duct: Shorter and smaller; drains right thorax, right upper limb, and right head/neck. Opens into the right subclavian vein'."
+    },
+    {
+        question: "A specialized lymph capillary known as a lacteal is found within each villus of the small intestine. What is its unique and crucial role in the digestive system?",
+        options: [
+            "To absorb water-soluble vitamins directly into the bloodstream.",
+            "To facilitate the exchange of gases between the digestive tract and the blood.",
+            "To absorb fats and other substances from the digestive tract.",
+            "To produce digestive enzymes for nutrient breakdown."
+        ],
+        correctAnswer: 2,
+        reasoning: "It's mentioned in Textbook theory that 'Lacteal: A lymph capillary present in each villus of the small intestine. Function: Absorbs fats and other substances from the digestive tract'."
+    },
+    {
+        question: "The spleen is a significant lymphoid organ located in the upper left abdominal cavity. Beyond its classification as a lymphoid organ, what is its precise anatomical position relative to the diaphragm?",
+        options: [
+            "Inferior to the diaphragm, in the right upper quadrant.",
+            "Superior to the diaphragm, within the thoracic cavity.",
+            "Just beneath the diaphragm, in the upper left abdominal cavity.",
+            "Posterior to the stomach, near the kidneys."
+        ],
+        correctAnswer: 2,
+        reasoning: "It's mentioned in Textbook theory that the 'Spleen: Location: Upper left abdominal cavity, just beneath the diaphragm. Type: Lymphoid organ'."
+    },
+    {
+        question: "The spleen performs several vital functions, including one related to the lifespan and recycling of blood components. What is this specific function regarding erythrocytes?",
+        options: [
+            "It produces new erythrocytes in adults.",
+            "It stores mature erythrocytes indefinitely.",
+            "It detects and responds to foreign substances in the blood.",
+            "It destroys worn-out erythrocytes."
+        ],
+        correctAnswer: 3,
+        reasoning: "It's mentioned in Textbook theory that the spleen 'Functions: Detects and responds to foreign substances in the blood, destroys worn-out erythrocytes, and acts as a blood reservoir'."
+    },
+    {
+        question: "Beyond its immune surveillance and erythrocyte management roles, the spleen serves a critical homeostatic function related to blood volume. What is this function, and under what conditions is it important?",
+        options: [
+            "It actively filters toxins from the blood, preventing systemic toxicity.",
+            "It synthesizes plasma proteins to maintain osmotic pressure.",
+            "It acts as a blood reservoir, making blood available during low blood pressure or when extra oxygen-carrying capacity is needed.",
+            "It produces antibodies to combat bacterial infections in the circulatory system."
+        ],
+        correctAnswer: 2,
+        reasoning: "It's mentioned in Textbook theory that the spleen 'Functions: ...acts as a blood reservoir (to make blood available during low blood pressure or when extra oxygen-carrying capacity is needed)'."
+    },
+    {
+        question: "The pericardial fluid normally reduces friction between the heart's membranes. If this fluid were significantly deficient or inflamed, leading to increased friction, how might this directly impact the heart's mechanical activity and possibly be perceived?",
+        options: [
+            "It would lead to excessive expansion of the heart chambers, increasing stroke volume.",
+            "The heart's intrinsic electrical conduction system would accelerate uncontrollably.",
+            "It could result in audible 'rubbing' sounds (friction rubs) during the cardiac cycle, indicating impaired movement.",
+            "The efficiency of gas exchange in the pulmonary circuit would be enhanced due to reduced resistance."
+        ],
+        correctAnswer: 2,
+        reasoning: "It's mentioned in Textbook theory that 'Pericardial fluid between the membranes reduces friction'. Increased friction would logically lead to an audible friction rub during heart movement, directly impacting mechanical activity."
+    },
+    {
+        question: "Considering the significant difference in wall thickness between the left and right ventricles (1:3 ratio, left being thicker), what does this structural asymmetry inherently reflect about their respective circulatory functions?",
+        options: [
+            "The right ventricle requires more force to overcome the lower pressure of the systemic circuit.",
+            "The left ventricle is built to withstand and generate the high pressures needed to perfuse the entire systemic circulation.",
+            "The thicker right ventricle is necessary for efficient blood propulsion to the nearby lungs.",
+            "The left ventricle primarily focuses on maintaining blood temperature, not pressure generation."
+        ],
+        correctAnswer: 1,
+        reasoning: "It's mentioned in Textbook theory that 'The left ventricle is the thickest (ratio 1:3 compared to right ventricle) as it pumps blood to the entire body'. This directly relates its structural adaptation to the high-pressure demands of the systemic circuit."
+    },
+    {
+        question: "The 0.11-second delay at the AV node is crucial for coordinating cardiac events. If this delay were absent or significantly reduced, what immediate consequence would most likely occur during the cardiac cycle?",
+        options: [
+            "Ventricular filling would become excessively prolonged, reducing heart rate.",
+            "Atrial contraction would occur simultaneously with ventricular contraction, impairing efficient ventricular filling.",
+            "The SA node would cease to function as the primary pacemaker.",
+            "Blood would flow backward from the ventricles into the atria, regardless of valve function."
+        ],
+        correctAnswer: 1,
+        reasoning: "It's mentioned in Textbook theory that 'A delay of 0.11 seconds occurs at the AV node, allowing atrial contraction to complete before ventricular contraction begins'. Without this delay, atrial contraction would not fully empty into the ventricles before ventricular systole began, reducing efficiency."
+    },
+    {
+        question: "Vasomotion, the cyclic opening and closing of precapillary sphincters, is explicitly linked to tissue metabolic needs. How does this mechanism allow for the dynamic regulation of nutrient and waste exchange at the capillary level?",
+        options: [
+            "It ensures a constant, uniform blood flow to all capillaries regardless of tissue activity.",
+            "It allows blood to bypass all capillaries if metabolic needs are low, shunting it directly to venules.",
+            "It directs blood preferentially to metabolically active tissues by increasing flow duration to their capillaries, optimizing local exchange.",
+            "It strictly limits blood flow to capillaries to prevent excessive nutrient delivery and waste accumulation."
+        ],
+        correctAnswer: 2,
+        reasoning: "It's mentioned in Textbook theory that 'Vasomotion: Cyclic opening and closing of precapillary sphincters and metarterioles, with duration proportional to tissue metabolic needs'. This implies that flow is directed based on activity."
+    },
+    {
+        question: "Lymphatic capillaries are noted for being more permeable and lacking a basement membrane compared to blood capillaries. How do these structural differences directly contribute to their role in interstitial fluid balance?",
+        options: [
+            "They restrict fluid movement out of the interstitial space, leading to fluid accumulation.",
+            "They allow larger molecules, including some proteins, and excess interstitial fluid to enter more easily, forming lymph.",
+            "They actively pump fluid into the interstitial space from the lymphatic system.",
+            "They provide a rigid barrier that prevents any cellular entry into the lymphatic system."
+        ],
+        correctAnswer: 1,
+        reasoning: "It's mentioned in Textbook theory that 'Lymph Capillaries: lack a basement membrane (unlike blood capillaries), are more permeable, and have a one-way valve epithelium allowing fluid entry but preventing exit'. This enhanced permeability allows them to collect the 'remaining 3 liters' of interstitial fluid that doesn't return to blood capillaries, forming lymph."
+    },
+    {
+        question: "Veins, particularly those in the lower parts of the body, contain semilunar valves, whereas arteries generally do not. This structural divergence is a direct evolutionary adaptation to which inherent hemodynamic difference between the two vessel types?",
+        options: [
+            "The higher oxygen content in arterial blood, negating the need for valves.",
+            "The significantly lower blood pressure in veins, requiring assistance to counter gravity and prevent backflow.",
+            "The larger lumen diameter of arteries, which allows for unimpeded flow.",
+            "The active muscular pumping of veins, making valves redundant in arteries."
+        ],
+        correctAnswer: 1,
+        reasoning: "It's mentioned in Textbook theory that 'Valves in Veins: Veins with diameters greater than 2mm (especially in the lower part of the body, abdomen, hind limbs) contain semilunar valves that allow blood flow toward the heart and prevent backflow' and 'Blood flow is aided by gravity, semilunar valves, and muscular contraction due to low blood pressure'. Arteries (and their lumens) generally have no valves, as they have high pressure."
+    },
+    {
+        question: "The heart is described as 'myogenic', meaning its contractions originate within the muscle itself. Which specific layer of the heart wall is primarily responsible for this intrinsic rhythmicity, and what type of cells characterize it?",
+        options: [
+            "The endocardium, composed of smooth endothelial cells, initiating impulses.",
+            "The epicardium, providing protective fibrous tissue for rhythm generation.",
+            "The myocardium, consisting of cardiac muscle cells with inherent electrical properties.",
+            "The pericardium, containing specialized nervous tissue for autonomous control."
+        ],
+        correctAnswer: 2,
+        reasoning: "It's mentioned in Textbook theory that 'Myogenic: Cardiac muscles have intrinsic rhythmicity' and the 'Myocardium: Thick middle layer composed of cardiac muscle cells'. Therefore, the myocardium is primarily responsible."
+    },
+    {
+        question: "A clinical angiologist is consulted for a patient. Which of the following conditions would fall directly within their specialized area of study and treatment?",
+        options: [
+            "A gastric ulcer causing internal bleeding.",
+            "Hypertension and atherosclerosis affecting blood vessels.",
+            "A ruptured appendix requiring immediate surgery.",
+            "Osteoporosis leading to fragile bones."
+        ],
+        correctAnswer: 1,
+        reasoning: "It's mentioned in Textbook theory that 'Angiology: The study of diseases of the cardiovascular system'. Hypertension and atherosclerosis are diseases of the cardiovascular system (blood vessels)."
+    },
+    {
+        question: "The blunt, rounded point of the heart is termed the apex, while the larger, flat superior part is the base. How does the anatomical orientation of these features relate to the direction of blood flow from the ventricles?",
+        options: [
+            "The apex is where the great arteries emerge, directing blood downwards.",
+            "The base is the primary site of venous return, with arteries also exiting here.",
+            "The apex points superiorly, ensuring blood is pumped against gravity.",
+            "The great arteries (aorta and pulmonary trunk) emerge from the base, directing blood upwards into the systemic and pulmonary circuits."
+        ],
+        correctAnswer: 3,
+        reasoning: "It's mentioned in Textbook theory that the heart has a 'Cone-shaped with a blunt, rounded point (apex) and a larger flat part (base)'. Additionally, 'Right Ventricle: Opens into the pulmonary trunk' and 'Left Ventricle: Opens into the aorta'. Both the pulmonary trunk and aorta emerge superiorly from the ventricles (which are at the base-end of the heart's cone, not the pointed apex). So, the base is where the great arteries emerge. This is a conceptual link from separate pieces of information."
+    },
+    {
+        question: "Considering the structural differences between arteries and veins, if a surgeon needed to quickly identify a major vessel that carries deoxygenated blood away from the heart to the lungs, what characteristics would confirm it as such?",
+        options: [
+            "It would be a vein, appear blue, and carry blood toward the heart.",
+            "It would be an artery, appear pink, and possess thick, muscular walls with no valves.",
+            "It would be a capillary, characterized by a single cell layer and rapid gas exchange.",
+            "It would be a venule, with thin walls and numerous valves."
+        ],
+        correctAnswer: 1,
+        reasoning: "It's mentioned in Textbook theory that 'Arteries: Carry blood away from the heart... Pink in color, situated within muscles... Arteries (and their lumens) generally have no valves'. The pulmonary artery carries deoxygenated blood away from the heart to the lungs."
+    }
+];
+
+// Constants
+const QUIZ_ACCESS_CODE = "PreMium-A-12345";
+const DEV_ACCESS_CODE = "Dev-PDA-001";
+const ACADEMY_NAME = "WHITE COAT WORRIORS ";
+const QUIZ_SUBJECT = "Biology ";
+const WEBSITE_LINK = "https://premiumdoctoracademy.com";
+const WHATSAPP_CONTACT = "03287743851";
+const WHATSAPP_COMMUNITY = "https://whatsapp.com/channel/0029VaFCIU6EquiOlXWcNR1X";
+const TIME_PER_MCQ = 60;
+const MARK_PER_MCQ = 1;
+const NEGATIVE_MARKING = 0;
+
+// Global state variables
+let currentQuizId = 'WCW-BIO-0013';
+let quizData = quizData_WCW_BIO_0013;
+let currentQuestion = 0;
+let userAnswers = Array(quizData.length).fill(null);
+let timeLeft;
+let questionTimeLeft;
+let totalTimeInterval;
+let questionTimeInterval;
+let studentData = {};
+let studentAccessCode = "";
+
+// DOM elements
+const questionNavEl = document.getElementById('question-nav');
+const questionTextEl = document.getElementById('question-text');
+const optionsContainerEl = document.getElementById('options-container');
+const reasoningEl = document.getElementById('reasoning');
+const reasoningTextEl = document.getElementById('reasoning-text');
+const quizTitleEl = document.getElementById('quiz-title');
+const quizSubjectEl = document.getElementById('quiz-subject');
+const perMcqTimeEl = document.getElementById('per-mcq-time');
+const totalTimerEl = document.getElementById('timer');
+const questionTimerEl = document.getElementById('question-timer');
+const quizProgressEl = document.getElementById('quiz-progress');
+const studentInfoTable = document.getElementById('student-info-table');
+const quizResultsTable = document.getElementById('quiz-results-table');
+const allMcqsList = document.getElementById('all-mcqs-list');
+const devPasswordInput = document.getElementById('developerPassword');
+const devErrorBox = document.getElementById('dev-error-box');
+const quizAccessCodeInput = document.getElementById('quizAccessCode');
+const quizAccessErrorBox = document.getElementById('quiz-error-box');
+const toggleDevPasswordIcon = document.getElementById('toggleDeveloperPassword');
+const toggleQuizCodeIcon = document.getElementById('toggleQuizAccessCode');
+const websiteLinkEl = document.getElementById('website-link');
+const whatsappContactLinkEl = document.getElementById('whatsapp-contact-link');
+const whatsappCommunityLinkEl = document.getElementById('whatsapp-community-link');
+const reasoningBtn = document.getElementById('reasoning-btn');
+const quizNotificationEl = document.getElementById('quiz-notification');
+const notificationTitleEl = document.getElementById('notification-title');
+const notificationMessageEl = document.getElementById('notification-message');
+const notificationYesBtn = document.getElementById('notification-yes');
+const notificationNoBtn = document.getElementById('notification-no');
+const correctCountEl = document.getElementById('correct-count');
+const incorrectCountEl = document.getElementById('incorrect-count');
+const unansweredCountEl = document.getElementById('unanswered-count');
+const performanceFillEl = document.getElementById('performance-fill');
+
+
+/**
+ * @description Sends data to the Google Apps Script endpoint.
+ * @param {object} data - The payload containing type ('registration' or 'quiz_result') and data.
+ */
+function sendDataToSheet(data) {
+    if (!SHEET_SCRIPT_URL || SHEET_SCRIPT_URL.includes('YOUR_DEPLOYED_WEB_APP_URL')) {
+        console.error('SHEET_SCRIPT_URL is not configured. Data not sent to Google Sheet.');
+        return Promise.resolve({ success: false, message: 'Script URL not configured.' });
+    }
+
+    return fetch(SHEET_SCRIPT_URL, {
+        method: 'POST',
+        // 'no-cors' is necessary for Apps Script to accept cross-origin POST requests from a web page
+        mode: 'no-cors',
+        cache: 'no-cache',
+        headers: {
+            'Content-Type': 'application/json',
+        },
+        body: JSON.stringify(data)
+    })
+    .then(response => {
+        // Cannot read response body with 'no-cors', assume request was sent successfully
+        return { success: true, message: 'Request sent to Google Script.' };
+    })
+    .catch(error => {
+        console.error('Sheet Data Send Error:', error);
+        return { success: false, message: 'Failed to send request to Google Script.' };
+    });
+}
+
+
+// Initialization
+document.addEventListener('DOMContentLoaded', () => {
+    const storedStudentData = localStorage.getItem('studentData');
+    if (storedStudentData) {
+        studentData = JSON.parse(storedStudentData);
+        document.getElementById('studentName').value = studentData['Student Name'] || '';
+        document.getElementById('fatherName').value = studentData['Father Name'] || '';
+        document.getElementById('email').value = studentData['Email'] || '';
+        document.getElementById('mobile').value = studentData['Mobile'] || '';
+        document.getElementById('city').value = studentData['City'] || '';
+    }
+    const storedCode = localStorage.getItem('studentAccessCode');
+    if (storedCode) {
+        studentAccessCode = storedCode;
+    }
+    
+    showPage('signin-page');
+    
+    if (toggleDevPasswordIcon) toggleDevPasswordIcon.addEventListener('click', () => togglePasswordVisibility('developerPassword', 'toggleDeveloperPassword'));
+    if (toggleQuizCodeIcon) toggleQuizCodeIcon.addEventListener('click', () => togglePasswordVisibility('quizAccessCode', 'toggleQuizAccessCode'));
+});
+
+function showQuizNotification(title, message, type = 'info') {
+    const allowedNotifications = ['Registration Successful', 'Access Granted', 
+                                 'Quiz Completed!', 'Quiz Reset', 'Registration Error', 'Submission Error', 'Registration Warning'];
+    
+    if (!allowedNotifications.includes(title)) {
+        return;
+    }
+    
+    notificationTitleEl.textContent = title;
+    notificationMessageEl.textContent = message;
+    
+    quizNotificationEl.classList.remove('warning', 'error');
+    
+    if (type === 'warning') {
+        quizNotificationEl.classList.add('warning');
+    } else if (type === 'error') {
+        quizNotificationEl.classList.add('error');
+    }
+    
+    quizNotificationEl.classList.add('show');
+    
+    setTimeout(() => {
+        if (quizNotificationEl.classList.contains('show')) {
+            hideQuizNotification();
+        }
+    }, 5000);
+}
+
+function hideQuizNotification() {
+    quizNotificationEl.classList.remove('show');
+}
+
+function showPage(pageId) {
+    const pages = document.querySelectorAll('.page');
+    pages.forEach(page => page.classList.remove('active'));
+    document.getElementById(pageId).classList.add('active');
+    document.querySelectorAll('.error-box, .success-box').forEach(el => el.style.display = 'none');
+}
+
+function togglePasswordVisibility(inputID, iconID) {
+    const passwordInput = document.getElementById(inputID);
+    const toggleIcon = document.getElementById(iconID);
+    
+    if (passwordInput.type === 'password') {
+        passwordInput.type = 'text';
+        toggleIcon.classList.remove('fa-eye-slash');
+        toggleIcon.classList.add('fa-eye');
+    } else {
+        passwordInput.type = 'password';
+        toggleIcon.classList.remove('fa-eye');
+        toggleIcon.classList.add('fa-eye-slash');
+    }
+}
+
+function showQuizAccessForm() {
+    document.getElementById('quiz-access-form').style.display = 'flex';
+    document.getElementById('developer-access-form').style.display = 'none';
+}
+
+function showDeveloperAccessForm() {
+    document.getElementById('developer-access-form').style.display = 'flex';
+    document.getElementById('quiz-access-form').style.display = 'none';
+}
+
+function showRegistrationPage() {
+    showPage('registration-page');
+}
+
+// Registration Handler
+function generateAccessCode(studentName, fatherName) {
+    const studentInitials = studentName.split(' ').map(n => n[0]).join('').toUpperCase();
+    const fatherInitials = fatherName.split(' ').map(n => n[0]).join('').toUpperCase();
+    const uniqueId = Math.random().toString(36).substring(2, 7).toUpperCase();
+
+    return `${ACADEMY_NAME.replace(/\s+/g, '-')}-${studentInitials}${fatherInitials}-${uniqueId}`;
+}
+
+function handleRegistration() {
+    const sName = document.getElementById('studentName').value.trim();
+    const fName = document.getElementById('fatherName').value.trim();
+    const email = document.getElementById('email').value.trim();
+    const mobile = document.getElementById('mobile').value.trim();
+    const city = document.getElementById('city').value.trim();
+    
+    if (!sName || !fName || !email || !mobile || !city) {
+        showQuizNotification('Registration Error', 'Please fill in all the registration details.', 'error');
+        return;
+    }
+    
+    // Generate access code
+    const generatedCode = generateAccessCode(sName, fName);
+    studentAccessCode = generatedCode;
+
+    studentData = {
+        'Student Name': sName,
+        'Father Name': fName,
+        'Email': email,
+        'Mobile': mobile,
+        'City': city
+    };
+
+    // --- NEW: SEND REGISTRATION DATA TO GOOGLE SHEET ---
+    const registrationDataToSend = {
+        type: 'registration',
+        accessCode: generatedCode,
+        studentName: sName,
+        fatherName: fName,
+        email: email,
+        mobile: mobile,
+        city: city
+    };
+    
+    sendDataToSheet(registrationDataToSend)
+        .then(response => {
+            console.log('Sheet Registration Response:', response);
+            showQuizNotification('Registration Successful', `Your code: ${generatedCode}. Data submitted to sheet.`, 'info');
+        })
+        .catch(error => {
+            console.error('Sheet Registration Error:', error);
+            showQuizNotification('Registration Warning', `Registration saved locally, but sheet submission failed.`, 'warning');
+        });
+    // ----------------------------------------------------
+    
+    // Store data locally
+    localStorage.setItem('studentAccessCode', generatedCode);
+    localStorage.setItem('studentData', JSON.stringify(studentData));
+    
+    const registrations = JSON.parse(localStorage.getItem('wcwRegistrations') || '[]');
+    registrations.push({
+        ...studentData,
+        accessCode: generatedCode,
+        timestamp: new Date().toISOString()
+    });
+    localStorage.setItem('wcwRegistrations', JSON.stringify(registrations));
+    
+    
+    // Start the quiz after registration
+    startQuiz('WCW-BIO-0013', 'Student', generatedCode);
+}
+
+// Quiz Access Handler
+function checkDeveloperPassword() {
+    devErrorBox.style.display = 'none';
+    if (devPasswordInput.value === DEV_ACCESS_CODE) {
+        showQuizNotification('Access Granted', 'Welcome! You have successfully logged in as a developer.', 'info');
+        startQuiz('WCW-BIO-0013', 'Developer', DEV_ACCESS_CODE);
+    } else {
+        devErrorBox.style.display = 'block';
+    }
+}
+
+function accessQuiz(inputCode) {
+    const errorBox = document.getElementById('quiz-error-box');
+    errorBox.style.display = 'none';
+    
+    const storedStudentCode = localStorage.getItem('studentAccessCode');
+    
+    if (inputCode === QUIZ_ACCESS_CODE || inputCode === DEV_ACCESS_CODE || inputCode === storedStudentCode) {
+        showQuizNotification('Access Granted', 'Welcome! You can now start the quiz.', 'info');
+        startQuiz('WCW-BIO-0013', 'Student', inputCode);
+    } else {
+        errorBox.style.display = 'block';
+    }
+}
+
+function startQuiz(quizId, userType, code) {
+    currentQuizId = quizId;
+    quizData = quizData_WCW_BIO_0013;
+    
+    // Always start fresh - no progress restoration
+    currentQuestion = 0;
+    userAnswers = Array(quizData.length).fill(null);
+    
+    timeLeft = quizData.length * TIME_PER_MCQ;
+    questionTimeLeft = TIME_PER_MCQ;
+    
+    localStorage.setItem('lastAccessCode', code);
+
+    showPage('quiz-page');
+    initQuiz();
+}
+
+// Quiz Logic
+function initQuiz() {
+    quizSubjectEl.textContent = QUIZ_SUBJECT;
+    perMcqTimeEl.textContent = Math.floor(TIME_PER_MCQ / 60);
+    
+    websiteLinkEl.href = WEBSITE_LINK;
+    whatsappContactLinkEl.href = 'https://wa.me/' + WHATSAPP_CONTACT;
+    whatsappCommunityLinkEl.href = WHATSAPP_COMMUNITY;
+    
+    quizTitleEl.textContent = `Test - ID: ${currentQuizId}`;
+    renderQuestionNav();
+    renderQuestion();
+
+    if (totalTimeInterval) clearInterval(totalTimeInterval);
+    if (questionTimeInterval) clearInterval(questionTimeInterval);
+    
+    totalTimeInterval = setInterval(updateTotalTimer, 1000);
+    questionTimeInterval = setInterval(updateQuestionTimer, 1000);
+}
+
+function updateTotalTimer() {
+    if (timeLeft > 0) {
+        timeLeft--;
+        const minutes = Math.floor(timeLeft / 60);
+        const seconds = timeLeft % 60;
+        totalTimerEl.textContent = `${String(minutes).padStart(2, '0')}:${String(seconds).padStart(2, '0')}`;
+    } else {
+        clearInterval(totalTimeInterval);
+        submitTest(true);
+    }
+}
+
+function updateQuestionTimer() {
+    if (questionTimeLeft > 0) {
+        questionTimeLeft--;
+        questionTimerEl.textContent = `${questionTimeLeft}`;
+    } else {
+        questionTimeLeft = TIME_PER_MCQ;
+        navigateQuestion('next');
+    }
+}
+
+function renderQuestionNav() {
+    questionNavEl.innerHTML = '';
+    quizData.forEach((_, index) => {
+        const navItem = document.createElement('div');
+        navItem.classList.add('question-nav-item');
+        navItem.textContent = index + 1;
+        navItem.onclick = () => navigateQuestion(index);
+        
+        if (index === currentQuestion) {
+            navItem.classList.add('current');
+        } else if (userAnswers[index] !== null) {
+            navItem.classList.add('solved');
+        } else if (userAnswers.slice(0, index).some(ans => ans !== null) || index < currentQuestion) {
+             navItem.classList.add('visited');
+        }
+        
+        questionNavEl.appendChild(navItem);
+    });
+    updateProgressBar();
+}
+
+function updateProgressBar() {
+    const solvedCount = userAnswers.filter(answer => answer !== null).length;
+    const progress = (solvedCount / quizData.length) * 100;
+    quizProgressEl.style.width = `${progress}%`;
+}
+
+function renderQuestion() {
+    reasoningEl.style.display = 'none';
+    reasoningBtn.classList.add('disabled');
+    const question = quizData[currentQuestion];
+    questionTextEl.textContent = `${currentQuestion + 1}. ${question.question}`;
+    
+    optionsContainerEl.innerHTML = '';
+    question.options.forEach((option, index) => {
+        const optionEl = document.createElement('div');
+        optionEl.classList.add('option');
+        optionEl.textContent = option;
+        
+        const isAnswered = userAnswers[currentQuestion] !== null;
+
+        if (!isAnswered) {
+            optionEl.onclick = () => selectOption(index);
+        } else {
+            if (index === question.correctAnswer) {
+                optionEl.classList.add('correct');
+            } else if (index === userAnswers[currentQuestion]) {
+                optionEl.classList.add('incorrect');
+            }
+        }
+        
+        if (userAnswers[currentQuestion] === index) {
+            optionEl.classList.add('selected');
+        }
+
+        optionsContainerEl.appendChild(optionEl);
+    });
+    
+    questionTimeLeft = TIME_PER_MCQ;
+    questionTimerEl.textContent = `${questionTimeLeft}`;
+    renderQuestionNav();
+    
+    if (userAnswers[currentQuestion] !== null) {
+        reasoningBtn.classList.remove('disabled');
+    }
+}
+
+function selectOption(optionIndex) {
+    const question = quizData[currentQuestion];
+    userAnswers[currentQuestion] = optionIndex;
+    
+    reasoningBtn.classList.remove('disabled');
+    
+    const options = optionsContainerEl.querySelectorAll('.option');
+    options.forEach((option, index) => {
+        option.onclick = null;
+        option.classList.remove('selected', 'correct', 'incorrect');
+        
+        if (index === question.correctAnswer) {
+            option.classList.add('correct');
+        } else if (index === optionIndex) {
+            option.classList.add('incorrect');
+        }
+        
+        if (index === optionIndex) {
+             option.classList.add('selected');
+        }
+    });
+
+    renderQuestionNav();
+    
+    setTimeout(() => {
+        navigateQuestion('next');
+    }, 800);
+}
+
+function navigateQuestion(direction) {
+    const totalQuestions = quizData.length;
+    let nextIndex;
+
+    if (typeof direction === 'number') {
+        nextIndex = direction;
+    } else if (direction === 'next') {
+        nextIndex = (currentQuestion + 1) % totalQuestions;
+    } else if (direction === 'prev') {
+        nextIndex = (currentQuestion - 1 + totalQuestions) % totalQuestions;
+    } else {
+        return;
+    }
+
+    if (nextIndex === currentQuestion) return;
+    
+    currentQuestion = nextIndex;
+    renderQuestion();
+}
+
+function toggleReasoning() {
+    if (reasoningBtn.classList.contains('disabled')) return;
+    
+    const question = quizData[currentQuestion];
+    if (reasoningEl.style.display === 'block') {
+        reasoningEl.style.display = 'none';
+    } else {
+        reasoningTextEl.textContent = question.reasoning;
+        reasoningEl.style.display = 'block';
+    }
+}
+
+function submitTest(isTimeout = false) {
+    if (!isTimeout && !confirm('Are you sure you want to submit the quiz?')) {
+        return;
+    }
+    
+    clearInterval(totalTimeInterval);
+    clearInterval(questionTimeInterval);
+
+    let correct = 0;
+    let incorrect = 0;
+    let unanswered = 0;
+
+    quizData.forEach((question, index) => {
+        if (userAnswers[index] === null) {
+            unanswered++;
+        } else if (userAnswers[index] === question.correctAnswer) {
+            correct++;
+        } else {
+            incorrect++;
+        }
+    });
+
+    const totalQuestions = quizData.length;
+    const totalScore = (correct * MARK_PER_MCQ) - (incorrect * NEGATIVE_MARKING);
+    const totalMarks = totalQuestions * MARK_PER_MCQ;
+
+    correctCountEl.textContent = correct;
+    incorrectCountEl.textContent = incorrect;
+    unansweredCountEl.textContent = unanswered;
+    
+    const performancePercentage = (correct / totalQuestions) * 100;
+    performanceFillEl.style.width = `${performancePercentage}%`;
+
+    const savedStudentData = JSON.parse(localStorage.getItem('studentData') || '{}');
+    const lastAccessCode = localStorage.getItem('lastAccessCode') || 'N/A';
+    
+    let studentInfoHtml = '';
+    for (const [key, value] of Object.entries(savedStudentData)) {
+        studentInfoHtml += `<tr><td>${key}</td><td>${value}</td></tr>`;
+    }
+    studentInfoHtml += `<tr><td>Access Code Used</td><td>${lastAccessCode}</td></tr>`;
+    studentInfoTable.innerHTML = studentInfoHtml;
+
+    quizResultsTable.innerHTML = `
+        <tr><td>Quiz ID</td><td>${currentQuizId}</td></tr>
+        <tr><td>Total Questions</td><td>${totalQuestions}</td></tr>
+        <tr><td>Correct Answers</td><td>${correct}</td></tr>
+        <tr><td>Incorrect Answers</td><td>${incorrect}</td></tr>
+        <tr><td>Unanswered</td><td>${unanswered}</td></tr>
+        <tr><td>Your Score</td><td>${totalScore} / ${totalMarks}</td></tr>
+    `;
+
+    // --- NEW: SEND QUIZ RESULTS TO GOOGLE SHEET ---
+    if (lastAccessCode && lastAccessCode !== 'N/A') {
+        const resultsDataToSend = {
+            type: 'quiz_result',
+            accessCode: lastAccessCode,
+            quizId: currentQuizId,
+            totalQuestions: totalQuestions,
+            correct: correct,
+            incorrect: incorrect,
+            unanswered: unanswered,
+            totalScore: totalScore,
+            totalMarks: totalMarks,
+            studentName: savedStudentData['Student Name'] || 'Unknown' 
+        };
+
+        sendDataToSheet(resultsDataToSend)
+            .then(response => {
+                console.log('Sheet Results Update Response:', response);
+            })
+            .catch(error => {
+                console.error('Sheet Results Update Error:', error);
+                showQuizNotification('Submission Error', 'Failed to send results to the server sheet.', 'error');
+            });
+    }
+    // ----------------------------------------------------
+
+
+    const results = JSON.parse(localStorage.getItem('wcwQuizResults') || '[]');
+    results.push({
+        studentName: savedStudentData['Student Name'] || 'Unknown',
+        accessCode: lastAccessCode,
+        quizId: currentQuizId,
+        totalQuestions: totalQuestions,
+        correct: correct,
+        incorrect: incorrect,
+        unanswered: unanswered,
+        totalScore: totalScore,
+        totalMarks: totalMarks,
+        timestamp: new Date().toISOString()
+    });
+    localStorage.setItem('wcwQuizResults', JSON.stringify(results));
+    
+    showQuizNotification('Quiz Completed!', `Your score: ${totalScore}/${totalMarks}. Check the results page for details.`, 'info');
+    
+    showPage('results-page');
+}
+
+function restartTest() {
+    if (confirm('Are you sure you want to retake the full test? Your current progress will be lost.')) {
+        quizData = quizData_WCW_BIO_0013;
+        currentQuestion = 0;
+        userAnswers = Array(quizData.length).fill(null);
+        timeLeft = quizData.length * TIME_PER_MCQ;
+        
+        showPage('quiz-page');
+        initQuiz();
+    }
+}
+
+function retakeIncorrect() {
+    const incorrectIndices = quizData.map((question, index) => {
+        const isIncorrect = userAnswers[index] !== null && 
+                            userAnswers[index] !== question.correctAnswer;
+        return isIncorrect ? index : -1;
+    }).filter(index => index !== -1);
+    
+    if (incorrectIndices.length === 0) {
+        showQuizNotification('No Incorrect Questions', 'You have no incorrect questions to retake!', 'info');
+        return;
+    }
+    
+    quizData = incorrectIndices.map(index => quizData_WCW_BIO_0013[index]);
+    currentQuestion = 0;
+    userAnswers = Array(quizData.length).fill(null);
+    timeLeft = quizData.length * TIME_PER_MCQ;
+    
+    showPage('quiz-page');
+    initQuiz();
+}
+
+function viewAllMcqs() {
+    allMcqsList.innerHTML = '';
+    quizData_WCW_BIO_0013.forEach((question, index) => {
+        const mcqItem = document.createElement('div');
+        mcqItem.classList.add('all-mcq-item');
+        mcqItem.innerHTML = `
+            <div class="question-text">${index + 1}. ${question.question}</div>
+            <div class="all-mcq-options">
+                ${question.options.map((option, optIndex) => `
+                    <div class="all-mcq-option ${optIndex === question.correctAnswer ? 'correct' : ''}">
+                        ${option}
+                    </div>
+                `).join('')}
+            </div>
+            <div class="all-mcq-reasoning">
+                <strong>Reasoning:</strong> ${question.reasoning}
+            </div>
+        `;
+        allMcqsList.appendChild(mcqItem);
+    });
+    showPage('all-mcqs-page');
+}</script>
